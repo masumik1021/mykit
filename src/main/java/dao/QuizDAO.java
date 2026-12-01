@@ -1,0 +1,62 @@
+package dao;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import model.Quiz;
+
+public class QuizDAO {
+
+	private final String JDBC_URL = "jdbc:mysql://localhost:3306/keg_db";
+	private final String DB_USER = "keg_user";
+	private final String DB_PASS = "keg_pass";
+
+	public List<Quiz> findByGenre(int genre) {
+
+		List<Quiz> quizList = new ArrayList<>();
+		//JDBCドライバを読み込む
+		try {
+			Class.forName("com.mysql.cj.jdbc.Driver");
+		} catch (ClassNotFoundException e) {
+			throw new IllegalStateException("JDBCドライバを読み込めませんでした");
+		}
+
+		try (Connection conn = DriverManager.getConnection(
+				JDBC_URL, DB_USER, DB_PASS)) {
+
+			String sql = "SELECT * FROM QUIZZES "
+					+ "WHERE GENRE = ? "
+					+ "ORDER BY QUIZ_ID";
+
+			PreparedStatement pStmt = conn.prepareStatement(sql);
+			pStmt.setInt(1, genre);
+
+			ResultSet rs = pStmt.executeQuery();
+
+			while (rs.next()) {
+				Quiz quiz = new Quiz(
+						rs.getInt("QUIZ_ID"),
+						rs.getInt("GENRE"),
+						rs.getString("QUESTION"),
+						rs.getString("CHOICE1"),
+						rs.getString("CHOICE2"),
+						rs.getString("CHOICE3"),
+						rs.getString("CHOICE4"),
+						rs.getInt("ANSWER"),
+						rs.getString("EXPLANATION"));
+				quizList.add(quiz);
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return null;
+		}
+
+		return quizList;
+	}
+}

@@ -1,0 +1,22 @@
+# Java コンパイル結果
+/bin/
+*.class
+
+# Maven・Gradle ビルド結果
+/target/
+/build/
+/.gradle/
+
+# Eclipse ワークスペース情報
+.metadata/
+
+# ログファイル
+*.log
+
+# 個人用設定・機密情報
+.env
+config-local.properties
+
+# OSが作成するファイル
+Thumbs.db
+.DS_Store
