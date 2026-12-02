@@ -17,7 +17,7 @@ public class UserDAO {
     private final String DB_PASS = "keg_pass";
     
     // 前回の点数を取得
-    public User findLastScore(String name, String pass) {
+    public User findUser(String name, String pass) {
     	try {
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
@@ -42,8 +42,8 @@ public class UserDAO {
             // SELECT文を実行
             try (ResultSet rs = pStmt.executeQuery()) {
 
-                while (rs.next()) {
-                	name = rs.getString("NAME");
+                if (rs.next()) {
+                	name = rs.getString("USER_ID");
                 	pass = rs.getString("PASS");
                     lastScore = rs.getInt("LAST_SCORE");
                     return new User(name,pass,lastScore);
