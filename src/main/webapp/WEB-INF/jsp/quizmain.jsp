@@ -11,7 +11,7 @@
       href="${pageContext.request.contextPath}/css/common.css">
 </head>
 <body>
-<h1>○○クイズへようこそ</h1>
+<h1>○○クイズへようこそ～～</h1>
 <p>
 <c:out value="${loginUser.name}" />さん、ログイン中
 </p>
