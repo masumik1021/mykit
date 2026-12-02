@@ -102,27 +102,36 @@ body {
     color: #64748b;
 }
 
-/* タイトル・ログイン情報エリア（問題文エリアのデザインを応用） */
+/* タイトル・ログイン情報+左右イラストエリア */
 .question-box {
-    min-height: 120px;
+    min-height: 140px;
     background-color: #f8fafc;
     border: 2px solid #e2e8f0;
+    display: flex;
+/*     flex-direction: column; */
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-radius: var(--quiz-radius);
+}
+
+.hero-center {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 16px;
-    margin-bottom: 20px;
-    border-radius: var(--quiz-radius);
 }
 
 .question-text {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     font-weight: bold;
     color: #1e293b;
     text-align: center;
-    line-height: 1.5;
+    line-height: 1.4;
 }
 
 .login-status {
@@ -130,6 +139,22 @@ body {
     font-weight: bold;
     color: #475569;
     text-align: center;
+}
+
+.cat-illust {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* ジャンル案内文 */
+.genre-guide {
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    padding-left: 4px;
 }
 
 /* ジャンルリンクのグリッド配置 */
@@ -266,16 +291,29 @@ body {
 <body>
 <main class="quiz-container">
     <div class="quiz-header-info">
-        <span class="quiz-title-badge">ジャンル選択</span>
-        <span class="question-counter">全5ジャンル</span>
-    </div>
+    	<img src="${pageContext.request.contextPath}/images/cat_maru.png"
+             alt="○の札を持つ猫のイラスト"
+             class="cat-illust">
 
-    <div class="question-box">
-        <h1 class="question-text">○○クイズへようこそ～～</h1>
-        <p class="login-status">
-            <c:out value="${loginUser.name}" />さん、ログイン中
-        </p>
+<!--         <span class="quiz-title-badge">ジャンル選択</span> -->
+<!--         <span class="question-counter">全5ジャンル</span> -->
+
+	    <div class="question-box">
+	        <h1 class="question-text">○○クイズへようこそ</h1>
+	        <p class="login-status">
+	            <c:out value="${loginUser.name}" />さん、ログイン中
+	        </p>
+	    </div>
+    
+	    <img src="${pageContext.request.contextPath}/images/cat_batsu.png"
+	             alt="×の札を持つ猫のイラスト"
+	             class="cat-illust">
     </div>
+    
+    <p class="genre-guide">
+        5つのジャンルから好きなクイズを選んで挑戦しよう！<br>
+        クイズは5問あるよ
+    </p>
 
     <div class="choices-grid">
         <a href="QuizServlet?genre=1" class="choice-btn">ジャンル1</a>
