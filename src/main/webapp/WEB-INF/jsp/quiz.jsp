@@ -5,27 +5,54 @@
 <head>
 <meta charset="UTF-8">
 <title>クイズ画面</title>
+<!-- 共通CSSファイルを読み込み -->
+<link rel="stylesheet" href="/QuizTeamB/css/quiz.css">
 </head>
 <body>
-	<h1>クイズ</h1>
 
-	<h2>第${quizModel.questionNo + 1}問</h2>
+	<div class="quiz-container">
+		
+		<!-- 上部ステータス -->
+		<div class="quiz-header-info">
+			<span class="quiz-title-badge">クイズ</span>
+			<span class="question-counter">第${quizModel.questionNo + 1}問</span>
+		</div>
 
-	<p>${quiz.question}</p>
+		<!-- 問題文エリア -->
+		<div class="question-box">
+			<p class="question-text">${quiz.question}</p>
+		</div>
 
-	<form action="QuizServlet" method="post">
+		<form action="QuizServlet" method="post">
 
-		<input type="radio" name="answer" value="1" required>
-		${quiz.choice1}<br> 
-		<input type="radio" name="answer" value="2">
-		${quiz.choice2}<br> 
-		<input type="radio" name="answer" value="3">
-		${quiz.choice3}<br> 
-		<input type="radio" name="answer" value="4">
-		${quiz.choice4}<br>
+			<!-- 4択ボタンの配置（ラベルで囲むことでCSSの `.choice-btn` が綺麗に適用されます） -->
+			<div class="choices-grid">
+				<label class="choice-btn">
+					<input type="radio" name="answer" value="1" required style="margin-right: 10px;">
+					${quiz.choice1}
+				</label> 
+				<label class="choice-btn">
+					<input type="radio" name="answer" value="2" style="margin-right: 10px;">
+					${quiz.choice2}
+				</label> 
+				<label class="choice-btn">
+					<input type="radio" name="answer" value="3" style="margin-right: 10px;">
+					${quiz.choice3}
+				</label> 
+				<label class="choice-btn">
+					<input type="radio" name="answer" value="4" style="margin-right: 10px;">
+					${quiz.choice4}
+				</label>
+			</div>
 
-		<button type="submit">回答する</button>
+			<!-- フッター（回答ボタン） -->
+			<div class="quiz-footer">
+				<div class="last-score">ステータス: <span class="score-num">進行中</span></div>
+				<button type="submit" class="next-btn">回答する</button>
+			</div>
 
-	</form>
+		</form>
+	</div>
+
 </body>
 </html>
