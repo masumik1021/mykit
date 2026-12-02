@@ -87,7 +87,7 @@ public class QuizServlet extends HttpServlet {
 		    // クイズ終了
 			// 結果画面へフォワード
 		    RequestDispatcher dispatcher =
-		            request.getRequestDispatcher("/WEB-INF/jsp/result.jsp");
+		            request.getRequestDispatcher("/WEB-INF/jsp/quizresult.jsp");
 		    dispatcher.forward(request, response);
 
 		} else {

@@ -12,8 +12,8 @@ import jakarta.servlet.http.HttpSession;
 
 import model.User;
 
-@WebServlet("/TestQuizMain")
-public class TestQuizMain extends HttpServlet {
+@WebServlet("/QuizMainServlet")
+public class QuizMainServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -22,7 +22,11 @@ public class TestQuizMain extends HttpServlet {
 
         HttpSession session = request.getSession();
         session.setAttribute("loginUser", user);
+        
+        // クイズモデルの削除
+        session.removeAttribute("quizModel");
 
+        //フォワード
         RequestDispatcher dispatcher =
                 request.getRequestDispatcher("/WEB-INF/jsp/quizmain.jsp");
 
