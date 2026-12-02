@@ -15,6 +15,8 @@ import model.AnswerQuizLogic;
 import model.GetQuizLogic;
 import model.Quiz;
 import model.QuizModel;
+import model.UpdateScoreLogic;
+import model.User;
 
 /**
  * Servlet implementation class Quiz
@@ -76,7 +78,7 @@ public class QuizServlet extends HttpServlet {
 		
 		// 正誤判定・スコア加算
 		AnswerQuizLogic answerQuizLogic = new AnswerQuizLogic();
-		boolean isCorrect = answerQuizLogic.execute(answer, quiz, quizModel);
+		answerQuizLogic.execute(answer, quiz, quizModel);
 		
 		//次の問題への処理
 		//問題番号を進める
@@ -85,6 +87,25 @@ public class QuizServlet extends HttpServlet {
 		//クイズ終了判定
 		if (questionNo >= quizList.size()) {
 		    // クイズ終了
+			
+			 // ログインユーザーを取得
+		    User loginUser = (User) session.getAttribute("loginUser");
+
+		    // ユーザーIDと今回の得点を取得
+		    String name = loginUser.getName();
+		    int score = quizModel.getScore();
+
+		    // DBの前回得点を更新
+		    UpdateScoreLogic updateScoreLogic = new UpdateScoreLogic();
+		    boolean isUpdated = updateScoreLogic.execute(name, score);
+
+		    // 更新成功時、セッション内のユーザー情報も更新
+		    if (isUpdated) {
+		        loginUser.setLastScore(score);
+		    } else {
+		        System.out.println("得点の更新に失敗しました");
+		    }
+
 			// 結果画面へフォワード
 		    RequestDispatcher dispatcher =
 		            request.getRequestDispatcher("/WEB-INF/jsp/quizresult.jsp");

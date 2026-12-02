@@ -18,14 +18,21 @@ public class QuizMainServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        User user = new User("テストユーザー", "1234", 3);
-
         HttpSession session = request.getSession();
-        session.setAttribute("loginUser", user);
+        User loginUser = (User) session.getAttribute("loginUser");
         
+        //ログインしていなければ
+        if (loginUser == null) {
+            // ログイン画面へ戻す
+            RequestDispatcher dispatcher =
+                    request.getRequestDispatcher("/WEB-INF/jsp/login.jsp");
+            dispatcher.forward(request, response);
+            return;
+        }
         // クイズモデルの削除
         session.removeAttribute("quizModel");
 
+       
         //フォワード
         RequestDispatcher dispatcher =
                 request.getRequestDispatcher("/WEB-INF/jsp/quizmain.jsp");
