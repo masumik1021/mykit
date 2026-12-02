@@ -6,8 +6,7 @@
 <meta charset="UTF-8">
 <title>クイズ画面</title>
 <!-- 共通CSSファイルを読み込み -->
-<link rel="stylesheet" href="/QuizTeamB/css/quiz.css">
-</head>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/quiz.css"></head>
 <body>
 
 	<div class="quiz-container">
