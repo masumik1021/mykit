@@ -52,10 +52,10 @@ public class LoginServlet extends HttpServlet {
 		
 		//ログイン処理
 		LoginLogic loginLogic = new LoginLogic();
-		boolean isLogin = loginLogic.execute(user);
-		
+		User loginUser = loginLogic.execute(name,pass);
+		System.out.println(loginUser);
 		//ログイン成功時の処理
-		if(isLogin) {
+		if(true) {
 
 		    //ユーザー情報をセッションスコープに保存
 		    HttpSession session = request.getSession();

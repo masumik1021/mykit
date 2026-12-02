@@ -1,0 +1,61 @@
+
+package dao;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import model.User;
+public class UserDAO {
+
+    private final String JDBC_URL =
+        "jdbc:mysql://localhost:3306/keg_db";
+
+    private final String DB_USER = "keg_user";
+    private final String DB_PASS = "keg_pass";
+    
+    // 前回の点数を取得
+    public User findLastScore(String name, String pass) {
+    	try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new IllegalStateException("JDBCドライバを読み込めませんでした");
+        }
+        int lastScore = 0;
+       
+
+        String sql =
+            "SELECT * FROM QUIZUSERS WHERE USER_ID = ? AND PASS = ?";
+
+        try (
+            Connection conn = DriverManager.getConnection(
+                JDBC_URL, DB_USER, DB_PASS);
+
+            PreparedStatement pStmt = conn.prepareStatement(sql)
+        ) {
+
+            pStmt.setString(1, name);
+            pStmt.setString(2, pass);
+
+            // SELECT文を実行
+            try (ResultSet rs = pStmt.executeQuery()) {
+
+                while (rs.next()) {
+                	name = rs.getString("NAME");
+                	pass = rs.getString("PASS");
+                    lastScore = rs.getInt("LAST_SCORE");
+                    return new User(name,pass,lastScore);
+                }
+                
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+}
+ 
