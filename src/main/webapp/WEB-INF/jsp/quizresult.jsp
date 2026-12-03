@@ -7,9 +7,9 @@
 <meta charset="UTF-8">
 <title>クイズ結果</title>
 
-<%--webapp直下に置くと仮定してのルート --%>
+
 <link rel="stylesheet"
-	href="${pageContext.request.contextPath}/style.css">
+	href="${pageContext.request.contextPath}/css/quiz.css">
 
 
 <style>
@@ -88,19 +88,39 @@ a.next-btn {
 
 		<%--上部ステータス（問題画面と統一） --%>
 		<div class="quiz-header-info">
-			<span class="quiz-title-badge">クイズ結果発表</span> <span
-				class="question-counter">全${quizModel.questionNo}問</span>
+			<span class="quiz-title-badge" style="font-size: 1.8rem; color: rgb(231, 111, 65)">✨🎉クイズ結果発表🎉✨</span> 
+			<span	class="question-counter">全${quizModel.questionNo}問</span>
 		</div>
 
-		<p class="result-thanks">お疲れさまでした！</p>
+		<p class="result-thanks" style="font-size : 1.3rem; color: #1e3a9a">お疲れさまでした！</p>
 
 
 		<%--5問中〇問正解でした --%>
 		<div class="question-box result-score-box">
 			<p class="result-score-main">
 
-				${quizModel.questionNo}問中<span class="score-num">${quizModel.score}</span>問正解でした！
+				${quizModel.questionNo}問中<span class="score-num" style="font-size: 1.6rem; font-weight: bold; color: #c2410c; margin : 0.4px;" >${quizModel.score}</span>問正解でした！
 			</p>
+		
+		<c:choose>
+		<c:when test="${quizModel.questionNo > 0 && quizModel.score == quizModel.questionNo}">
+		<p style="font-size: 1.15rem; font-weight: bold; color: #d97706; margin-top: 12px;">
+		🎊🏆 パーフェクト！全問正解おめでとう！
+		</p>
+		</c:when>
+		
+		<c:when test="${quizModel.qusetionNo > 0 && (quizModel.score * 100 / quizModel.questionNo) >= 70}">
+		<p style="font-size:1.15rem; font-weight: bold; color: #0f766e; margin-top: 12px;">
+		✨😊 すごい！あと少しで満点！
+		</p>
+		</c:when>
+		
+		<c:otherwise>
+		<p style="font-size: 1.15rem; font-weight: bold; color: #475569; margin-top: 12px;">
+		💪 ナイスチャレンジ！復習して再挑戦しよう！
+		</p>
+		</c:otherwise>
+		</c:choose>
 		</div>
 
 		<%--問題1～5まで正解か不正解かの一覧 --%>
