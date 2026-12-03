@@ -109,21 +109,21 @@ mix-blend-mode:multiply;
 		<c:choose>
 		<c:when test="${quizModel.questionNo > 0 && quizModel.score == quizModel.questionNo}">
 		<div style="text-align: center;margin-top: 8px;">
-		<img src="${pageContext.request.contextPath}/images/cat_perfect.jpg"alt="おめでとうにゃ！" style="width: 180px; height: auto; border-radius: 12px;">
+		<img src="${pageContext.request.contextPath}/images/cat_perfect.png"alt="おめでとうにゃ！" style="width: 180px; height: auto; border-radius: 12px;">
 		</div>
 		</c:when>
 		
 		<%--7割以上の時 --%>
 		<c:when test="${quizModel.questionNo > 0 && (quizModel.score * 100 / quizModel.questionNo) >= 70}">
 		<div style="text-algin: center; margin-top:8px;">
-		<img src="${pageContext.request.contextPath}/images/cat_good.jpg" alt="おしい！あと少しにゃ！" style="width: 180px; height: auto; border-radius: 12px;">
+		<img src="${pageContext.request.contextPath}/images/cat_good.png" alt="おしい！あと少しにゃ！" style="width: 180px; height: auto; border-radius: 12px;">
 		</div>
 		</c:when>
 		
 		<%--それ以外 --%>
 		<c:otherwise>
 		<div style="text-align: center; margin-top: 8px;">
-		<img src="${pageContext.request.contextPath}/images/cat_fight.jpg"alt="復習してにゃ！" style="width: 180px; height: auto; border-radius: 12px;">
+		<img src="${pageContext.request.contextPath}/images/cat_fight.png"alt="復習してにゃ！" style="width: 180px; height: auto; border-radius: 12px;">
 		</div>
 		</c:otherwise>
 		</c:choose>
