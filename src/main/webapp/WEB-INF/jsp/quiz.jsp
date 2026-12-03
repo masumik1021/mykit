@@ -67,11 +67,13 @@
 					
 					<c:when test="${sessionScope.isCorrect == null}">
 					
-					<%-- 左側に猫のイラストを表示 --%>
-    
-					<img src="${pageContext.request.contextPath}/images/cat3_1_question.png" 
-         alt="猫のイラスト" 
-         class="cat-icon">
+					<%-- ★ここを修正：余白用タグを削除し、猫と吹き出しだけにする --%>
+    <div class="cat-area">
+        <img src="${pageContext.request.contextPath}/images/cat3_1_question.png" 
+             alt="猫のイラスト" 
+             class="cat-icon">
+        <span class="cat-speech">うーん、どれだろうニャ…？</span>
+    </div>
          
          
 						<button type="submit" name="action"
