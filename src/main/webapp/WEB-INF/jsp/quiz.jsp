@@ -72,7 +72,7 @@
         <img src="${pageContext.request.contextPath}/images/cat3_1_question.png" 
              alt="猫のイラスト" 
              class="cat-icon">
-        <span class="cat-speech">うーん、どれだろうニャ…？</span>
+        <span class="cat-speech">${catMessage}</span>
     </div>
          
          

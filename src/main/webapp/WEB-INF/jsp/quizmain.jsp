@@ -38,7 +38,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>〇〇クイズ - ジャンル選択</title>
+<title>ニャるほど！ザ・ワールド - ジャンル選択</title>
 <style>
 :root {
     --quiz-max-width: 700px;
@@ -48,11 +48,12 @@
     /* 全体の背景：目に優しいパステルイエロー */
     --bg-main: #fefce8;
 
-    /* 4色ボタン・ブロックの色味（画像イメージに合わせたパステルカラー） */
+    /* 5色ボタン・ブロックの色味（画像イメージに合わせたパステルカラー） */
     --color-pink: #fbcfe8;
     --color-yellow: #fde047;
     --color-green: #bbf7d0;
     --color-blue: #bae6fd;
+    --color-purple: #e9d5ff;
 }
 
 * {
@@ -187,8 +188,13 @@ body {
     border-color: #38bdf8;
 }
 
-/* 5つ目以降もパステル色を循環させる場合 */
 .choice-btn:nth-child(5) {
+    background-color: var(--color-purple);
+    border-color: #c084fc;
+}
+
+/* 6つ目以降もパステル色を循環させる場合 */
+.choice-btn:nth-child(6) {
     background-color: var(--color-pink);
     border-color: #f472b6;
 }
@@ -283,7 +289,7 @@ body {
 <!--         <span class="question-counter">全5ジャンル</span> -->
 
 	    <div class="hero-center">
-	        <h1 class="question-text">○○クイズへようこそ</h1>
+	        <h1 class="question-text">ニャるほど！ザ・ワールドへようこそ</h1>
 	        <p class="login-status">
 	            <c:out value="${loginUser.name}" />さん、ログイン中
 	        </p>
