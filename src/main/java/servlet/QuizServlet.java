@@ -24,7 +24,14 @@ import model.User;
 @WebServlet("/QuizServlet")
 public class QuizServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-       
+    
+	private static final String[] MESSAGES = {
+		    "さあ、頑張るニャ！",
+		    "うーん、どれだろうニャ…？",
+		    "だんだん難しくなってきたニャ！",
+		    "あと少しだニャ！",
+		    "最後の問題だニャ！"
+		};
     /**
      * @see HttpServlet#HttpServlet()
      */
@@ -53,6 +60,7 @@ public class QuizServlet extends HttpServlet {
 	    Quiz quiz = quizList.get(questionNo);
 	    // リクエストスコープに保存
 	    request.setAttribute("quiz", quiz);
+	    request.setAttribute("catMessage", MESSAGES[questionNo]);
 	    // フォワード
 	    RequestDispatcher dispatcher =
 	            request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp");
@@ -92,6 +100,8 @@ public class QuizServlet extends HttpServlet {
 
 	    // 現在の問題を取得
 	    Quiz quiz = quizList.get(questionNo);
+	    //猫のセリフを設定
+	    request.setAttribute("catMessage", MESSAGES[questionNo]);
 
 	    if ("answer".equals(action)) {
 
@@ -168,6 +178,9 @@ public class QuizServlet extends HttpServlet {
 	            // リクエストスコープに保存
 	            request.setAttribute("quiz", nextQuiz);
 
+	            //猫のセリフを設定
+	            request.setAttribute("catMessage", MESSAGES[questionNo]);
+	            
 	            // クイズ画面へフォワード
 	            RequestDispatcher dispatcher =
 	                    request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp");
