@@ -79,6 +79,9 @@ a.next-btn {
 	display: inline-block;
 	text-decoration: none;
 }
+.result-score-box img{
+mix-blend-mode:multiply;
+}
 
 </style>
 </head>
@@ -88,7 +91,7 @@ a.next-btn {
 
 		<%--上部ステータス（問題画面と統一） --%>
 		<div class="quiz-header-info">
-			<span class="quiz-title-badge" style="font-size: 1.8rem; color: rgb(231, 111, 65)">✨🎉クイズ結果発表🎉✨</span> 
+			<span class="quiz-title-badge" style="font-size: 1.8rem; color: rgb(231, 111, 65)">🐾🐱クイズ結果発表🐱🐾</span> 
 			<span	class="question-counter">全${quizModel.questionNo}問</span>
 		</div>
 
@@ -101,24 +104,27 @@ a.next-btn {
 
 				${quizModel.questionNo}問中<span class="score-num" style="font-size: 1.6rem; font-weight: bold; color: #c2410c; margin : 0.4px;" >${quizModel.score}</span>問正解でした！
 			</p>
+		<%--満点の時 --%>
 		
 		<c:choose>
 		<c:when test="${quizModel.questionNo > 0 && quizModel.score == quizModel.questionNo}">
-		<p style="font-size: 1.15rem; font-weight: bold; color: #d97706; margin-top: 12px;">
-		🎊🏆 パーフェクト！全問正解おめでとう！
-		</p>
+		<div style="text-align: center;margin-top: 8px;">
+		<img src="${pageContext.request.contextPath}/images/cat_perfect.jpg"alt="おめでとうにゃ！" style="width: 180px; height: auto; border-radius: 12px;">
+		</div>
 		</c:when>
 		
+		<%--7割以上の時 --%>
 		<c:when test="${quizModel.questionNo > 0 && (quizModel.score * 100 / quizModel.questionNo) >= 70}">
-		<p style="font-size:1.15rem; font-weight: bold; color: #0f766e; margin-top: 12px;">
-		✨😊 すごい！あと少しで満点！
-		</p>
+		<div style="text-algin: center; margin-top:8px;">
+		<img src="${pageContext.request.contextPath}/images/cat_good.jpg" alt="おしい！あと少しにゃ！" style="width: 180px; height: auto; border-radius: 12px;">
+		</div>
 		</c:when>
 		
+		<%--それ以外 --%>
 		<c:otherwise>
-		<p style="font-size: 1.15rem; font-weight: bold; color: #475569; margin-top: 12px;">
-		💪 ナイスチャレンジ！復習して再挑戦しよう！
-		</p>
+		<div style="text-align: center; margin-top: 8px;">
+		<img src="${pageContext.request.contextPath}/images/cat_fight.jpg"alt="復習してにゃ！" style="width: 180px; height: auto; border-radius: 12px;">
+		</div>
 		</c:otherwise>
 		</c:choose>
 		</div>
