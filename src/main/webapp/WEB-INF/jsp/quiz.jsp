@@ -7,7 +7,20 @@
 <meta charset="UTF-8">
 <title>クイズ画面</title>
 <!-- 共通CSSファイルを読み込み -->
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/quiz.css"></head>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/quiz.css">
+<!-- ★ 不正解のときを確実に「青色」にするためのスタイル -->
+<style>
+	.feedback-container.incorrect {
+		border-color: #3b82f6 !important;
+		background-color: #eff6ff !important;
+	}
+	.feedback-badge.incorrect {
+		color: #1d4ed8 !important;
+		background-color: #dbeafe !important;
+		border-color: #3b82f6 !important;
+	}
+</style>
+</head>
 <body>
 
 	<div class="quiz-container">
@@ -25,7 +38,7 @@
 
 		<form action="QuizServlet" method="post">
 
-			<!-- 4択ボタンの配置（ラベルで囲むことでCSSの `.choice-btn` が綺麗に適用されます） -->
+			<!-- 4択ボタンの配置 -->
 			<div class="choices-grid">
 				<label class="choice-btn">
 					<input type="radio" name="answer" value="1" required style="margin-right: 10px;">
@@ -48,48 +61,85 @@
 			<!-- フッター（回答ボタン） -->
 			<div class="quiz-footer">
 
-    <c:choose>
+				<c:choose>
 
-        <%-- 未回答の場合 --%>
-        <c:when test="${sessionScope.isCorrect == null}">
+					<%-- 未回答の場合 --%>
+					<c:when test="${sessionScope.isCorrect == null}">
 
-            <div class="last-score">
-                ステータス: <span class="score-num">進行中</span>
-            </div>
+						<div class="last-score">
+							ステータス: <span class="score-num">進行中</span>
+						</div>
 
-            <button type="submit" name="action"
-                    value="answer" class="next-btn">
-                回答する
-            </button>
+						<button type="submit" name="action"
+								value="answer" class="next-btn">
+							回答する
+						</button>
 
-        </c:when>
+					</c:when>
 
-        <%-- 回答済みの場合 --%>
-        <c:otherwise>
+					<%-- 
+						==================================================
+						【残しておきたい元のコード（JSPコメントで保護しています）】
+						==================================================
+						<c:otherwise>
+							<div>
+								<c:choose>
+									<c:when test="${sessionScope.isCorrect}">
+										正解！
+									</c:when>
+									<c:otherwise>
+										不正解！
+									</c:otherwise>
+								</c:choose>
+								<p>${quiz.explanation}</p>
+							</div>
+							<button type="submit" name="action"
+									value="next" class="next-btn" formnovalidate>
+								次へ
+							</button>
+						</c:otherwise>
+					--%>
 
-            <div>
-                <c:choose>
-                    <c:when test="${sessionScope.isCorrect}">
-                        正解！
-                    </c:when>
-                    <c:otherwise>
-                        不正解！
-                    </c:otherwise>
-                </c:choose>
+					<%-- 回答済みの場合（新しく動かすコード） --%>
+					<c:otherwise>
 
-                <p>${quiz.explanation}</p>
-            </div>
+						<%-- ★ 安全にクラスを切り替える変数定義 --%>
+						<c:set var="feedbackClass" value="feedback-container show" />
+						<c:if test="${!sessionScope.isCorrect}">
+							<c:set var="feedbackClass" value="feedback-container show incorrect" />
+						</c:if>
 
-            <button type="submit" name="action"
-                    value="next" class="next-btn" formnovalidate>
-                次へ
-            </button>
+						<div class="${feedbackClass}">
+							<div class="feedback-header">
+								<c:choose>
+									<c:when test="${sessionScope.isCorrect}">
+										<span class="feedback-badge">正解！</span>
+									</c:when>
+									<c:otherwise>
+										<span class="feedback-badge incorrect">残念、不正解です……</span>
+									</c:otherwise>
+								</c:choose>
+							</div>
 
-        </c:otherwise>
+							<div class="feedback-text">
+								<p>${quiz.explanation}</p>
+							</div>
+						</div>
 
-    </c:choose>
+						<button type="submit" name="action"
+								value="next" class="next-btn" formnovalidate>
+							次へ
+						</button>
 
-</div>
+					</c:otherwise>
+
+				</c:choose>
+
+			</div>
+
+		</form>
+
+	</div>
 
 </body>
 </html>

@@ -183,6 +183,27 @@ body {
     line-height: 1.6;
 }
 
+/* ★ 不正解時のデザイン（青色系に変更） */
+.feedback-container.incorrect {
+    background-color: #eff6ff; /* 薄いブルーの背景 */
+    border-color: #3b82f6;     /* 青色の枠線 */
+}
+
+.feedback-badge.incorrect {
+    background-color: #dbeafe; /* 薄いブルーのバッジ背景 */
+    color: #1d4ed8;            /* 濃い青色の文字 */
+    border-color: #3b82f6;     /* 青色のバッジ枠線 */
+}
+
+.incorrect-answer-text {
+    color: #1d4ed8;
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+
+
 /* ==========================================
    最下部（左：前回スコア ＆ 右：次へボタン）
    ========================================== */
@@ -216,12 +237,14 @@ body {
     color: #ffffff;
     font-size: 1rem;
     font-weight: bold;
-    padding: 12px 28px;
+    padding: 12px 24px;
     border: none;
     border-radius: var(--quiz-radius);
     cursor: pointer;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: background-color 0.2s, transform 0.1s;
+    white-space: nowrap; /* ボタン内の文字が縦書きにならないようにする */
+    flex-shrink:0;     /* ボタンの最低横幅を確保する */
 }
 
 .next-btn:hover {

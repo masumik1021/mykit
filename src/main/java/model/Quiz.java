@@ -105,4 +105,16 @@ public class Quiz implements Serializable {
     public void setExplanation(String explanation) {
         this.explanation = explanation;
     }
+    
+    
+ // ★ 追加：正解の番号（1〜4）に対応する選択肢のテキストを返すメソッド
+    public String getCorrectAnswerText() {
+        switch (this.answer) {
+            case 1: return this.choice1;
+            case 2: return this.choice2;
+            case 3: return this.choice3;
+            case 4: return this.choice4;
+            default: return "";
+        }
+    }
 }
