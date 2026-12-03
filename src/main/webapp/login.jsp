@@ -24,7 +24,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>〇〇クイズ - ログイン</title>
+<title>ニャるほど！ザ・ワールド - ログイン</title>
 <style>
 :root {
     --quiz-max-width: 700px;
@@ -32,12 +32,6 @@
 
     /* 全体の背景：目に優しいパステルイエロー */
     --bg-main: #fefce8;
-
-    /* 4色アクセントカラー */
-    --color-pink: #fbcfe8;
-    --color-yellow: #fde047;
-    --color-green: #bbf7d0;
-    --color-blue: #bae6fd;
 }
 
 * {
@@ -76,7 +70,7 @@ body {
     justify-content: space-between;
     gap: 12px;
     padding: 14px 18px;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
     border-radius: var(--quiz-radius);
 }
 
@@ -102,6 +96,18 @@ body {
     height: 105px;
     object-fit: contain;
     flex-shrink: 0;
+}
+
+/* ログイン案内文 */
+.login-guide {
+	max-width: 440px;
+	margin: 0 auto 24px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #334155;
+    line-height: 1.5;
+    text-align: center;
+    line-height: 1.6;
 }
 
 /* ログインフォーム */
@@ -185,6 +191,8 @@ body {
         height: 80px;
     }
 
+
+
     .login-btn {
         width: 100%;
     }
@@ -199,13 +207,17 @@ body {
              class="cat-illust">
 
         <div class="hero-center">
-            <h1 class="question-text">〇〇クイズへようこそ</h1>
+            <h1 class="question-text">ニャるほど！ザ・ワールドへようこそ</h1>
         </div>
 
         <img src="${pageContext.request.contextPath}/images/douzo_cat_left.png"
              alt="左に手を差し出す猫のイラスト"
              class="cat-illust">
     </div>
+    
+    <p class="login-guide">
+       	ユーザー名とパスワードを入力して「ログイン」を押してね☆
+    </p>
 
     <form action="Login" method="post" class="login-form">
         <div class="form-group">

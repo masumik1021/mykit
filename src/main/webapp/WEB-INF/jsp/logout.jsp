@@ -24,7 +24,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>〇〇クイズ - ログイン失敗</title>
+<title>ニャるほど！ザ・ワールド - ログインできません</title>
 <style>
 :root {
     --quiz-max-width: 700px;
@@ -32,13 +32,6 @@
 
     /* 全体の背景：目に優しいパステルイエロー */
     --bg-main: #fefce8;
-
-    /* 4色アクセントカラー */
-    --color-pink: #fbcfe8;
-    --color-yellow: #fde047;
-    --color-green: #bbf7d0;
-    --color-blue: #bae6fd;
-}
 
 * {
     box-sizing: border-box;
