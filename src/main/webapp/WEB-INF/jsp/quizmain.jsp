@@ -1,5 +1,4 @@
-
-
+<%-- 元のJSPコード --%>
 <%-- <%@ page language="java" contentType="text/html; charset=UTF-8"  --%>
 <%--     pageEncoding="UTF-8" %> --%>
 <%-- <%@ taglib prefix="c" uri="jakarta.tags.core" %> --%>
@@ -14,7 +13,7 @@
 <%--       href="${pageContext.request.contextPath}/css/common.css"> --%>
 <!-- </head> -->
 <!-- <body> -->
-<!-- <h1>○○クイズへようこそ～～</h1> -->
+<!-- <h1>○○クイズへようこそ</h1> -->
 <!-- <p> -->
 <%-- <c:out value="${loginUser.name}" />さん、ログイン中 --%>
 <!-- </p> -->
@@ -39,7 +38,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>未定</title>
+<title>〇〇クイズ - ジャンル選択</title>
 <style>
 :root {
     --quiz-max-width: 700px;
@@ -81,25 +80,10 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* 上部ステータス */
-.quiz-header-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-    padding: 0 4px;
-}
-
-.quiz-title-badge {
-    font-size: 0.95rem;
-    font-weight: bold;
-    color: #475569;
-}
-
-.question-counter {
-    font-size: 0.95rem;
-    font-weight: bold;
-    color: #64748b;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 /* タイトル・ログイン情報+左右イラストエリア */
@@ -108,9 +92,9 @@ body {
     background-color: #f8fafc;
     border: 2px solid #e2e8f0;
     display: flex;
-/*     flex-direction: column; */
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 12px;
     padding: 14px 18px;
     margin-bottom: 12px;
@@ -290,7 +274,7 @@ body {
 </head>
 <body>
 <main class="quiz-container">
-    <div class="quiz-header-info">
+    <div class="question-box">
     	<img src="${pageContext.request.contextPath}/images/cat_maru.png"
              alt="○の札を持つ猫のイラスト"
              class="cat-illust">
@@ -298,7 +282,7 @@ body {
 <!--         <span class="quiz-title-badge">ジャンル選択</span> -->
 <!--         <span class="question-counter">全5ジャンル</span> -->
 
-	    <div class="question-box">
+	    <div class="hero-center">
 	        <h1 class="question-text">○○クイズへようこそ</h1>
 	        <p class="login-status">
 	            <c:out value="${loginUser.name}" />さん、ログイン中
@@ -311,8 +295,7 @@ body {
     </div>
     
     <p class="genre-guide">
-        5つのジャンルから好きなクイズを選んで挑戦しよう！<br>
-        クイズは5問あるよ
+        5つのジャンルから好きなクイズを選んで挑戦しよう！クイズは5問あるよ☆
     </p>
 
     <div class="choices-grid">
