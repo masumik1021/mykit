@@ -109,7 +109,7 @@ a.next-btn {
 		</p>
 		</c:when>
 		
-		<c:when test="${quizModel.qusetionNo > 0 && (quizModel.score * 100 / quizModel.questionNo) >= 70}">
+		<c:when test="${quizModel.questionNo > 0 && (quizModel.score * 100 / quizModel.questionNo) >= 70}">
 		<p style="font-size:1.15rem; font-weight: bold; color: #0f766e; margin-top: 12px;">
 		✨😊 すごい！あと少しで満点！
 		</p>
@@ -132,14 +132,15 @@ a.next-btn {
 
 				<%--正誤判定のプロパティ名（いったん仮値） --%>
 				
-				<c:choose>
+				<%-- <c:choose>
 				<c:when test="${quiz.correct}">
 				<span class="badge-correct">〇 正解</span>
 				</c:when>
 				<c:otherwise>
 				<span class="badge-wrong">× 不正解</span>
 				</c:otherwise>
-				</c:choose>
+				</c:choose>--%>
+				<span>正誤表示（未実装）</span>
 				</li>
 			</c:forEach>
 		</ul>

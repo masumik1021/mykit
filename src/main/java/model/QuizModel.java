@@ -5,13 +5,13 @@ import java.util.List;
 
 public class QuizModel implements Serializable {
 
-    private int genre;
+    private String genre;
     private int questionNo;
     private int score;
     private List<Quiz> quizList;
 
     // コンストラクタ
-    public QuizModel(int genre, List<Quiz> quizList) {
+    public QuizModel(String genre, List<Quiz> quizList) {
         this.genre = genre;
         this.quizList = quizList;
         this.questionNo = 0;
@@ -19,7 +19,7 @@ public class QuizModel implements Serializable {
     }
 
     // getter
-    public int getGenre() {
+    public String getGenre() {
         return genre;
     }
 
