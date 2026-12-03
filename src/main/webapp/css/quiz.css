@@ -169,7 +169,7 @@ body {
 .feedback-badge {
     display: inline-block;
     background-color: #d1fae5;
-    color: #065f46;
+    color: rgb(217, 38, 141);
     font-weight: bold;
     font-size: 1.05rem;
     padding: 4px 14px;

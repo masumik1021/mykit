@@ -64,22 +64,26 @@
 				<c:choose>
 
 					<%-- 未回答の場合 --%>
+					
 					<c:when test="${sessionScope.isCorrect == null}">
-
-						<div class="last-score">
-							ステータス: <span class="score-num">進行中</span>
-						</div>
-
+					
+					<%-- 左側に猫のイラストを表示 --%>
+    
+					<img src="${pageContext.request.contextPath}/images/cat3_1_question.png" 
+         alt="猫のイラスト" 
+         class="cat-icon">
+         
+         
 						<button type="submit" name="action"
 								value="answer" class="next-btn">
 							回答する
-						</button>
+						
 
 					</c:when>
 
 					<%-- 
 						==================================================
-						【残しておきたい元のコード（JSPコメントで保護しています）】
+						【残しておきたい元のコード（保護しています）】
 						==================================================
 						<c:otherwise>
 							<div>
