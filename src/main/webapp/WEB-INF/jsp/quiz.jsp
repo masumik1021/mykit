@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -46,12 +47,49 @@
 
 			<!-- フッター（回答ボタン） -->
 			<div class="quiz-footer">
-				<div class="last-score">ステータス: <span class="score-num">進行中</span></div>
-				<button type="submit" class="next-btn">回答する</button>
-			</div>
 
-		</form>
-	</div>
+    <c:choose>
+
+        <%-- 未回答の場合 --%>
+        <c:when test="${sessionScope.isCorrect == null}">
+
+            <div class="last-score">
+                ステータス: <span class="score-num">進行中</span>
+            </div>
+
+            <button type="submit" name="action"
+                    value="answer" class="next-btn">
+                回答する
+            </button>
+
+        </c:when>
+
+        <%-- 回答済みの場合 --%>
+        <c:otherwise>
+
+            <div>
+                <c:choose>
+                    <c:when test="${sessionScope.isCorrect}">
+                        正解！
+                    </c:when>
+                    <c:otherwise>
+                        不正解！
+                    </c:otherwise>
+                </c:choose>
+
+                <p>${quiz.explanation}</p>
+            </div>
+
+            <button type="submit" name="action"
+                    value="next" class="next-btn" formnovalidate>
+                次へ
+            </button>
+
+        </c:otherwise>
+
+    </c:choose>
+
+</div>
 
 </body>
 </html>
