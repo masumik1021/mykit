@@ -6,7 +6,7 @@ import dao.QuizDAO;
 
 public class GetQuizLogic {
 
-    public List<Quiz> execute(int genre) {
+    public List<Quiz> execute(String genre) {
 
         QuizDAO dao = new QuizDAO();
         List<Quiz> quizList = dao.findByGenre(genre);

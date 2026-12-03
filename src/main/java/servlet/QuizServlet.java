@@ -37,8 +37,7 @@ public class QuizServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		int genre = Integer.parseInt(request.getParameter("genre"));
-		// 問題セットリスト取得
+		String genre = request.getParameter("genre");		// 問題セットリスト取得
 		GetQuizLogic getQuizLogic = new GetQuizLogic();
 	    List<Quiz> quizList = getQuizLogic.execute(genre);
 	    //クイズモデルの生成

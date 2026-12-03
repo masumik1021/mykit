@@ -6,7 +6,7 @@ public class Quiz implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
     private int quizId;
-    private int genre;
+    private String genre;
     private String question;
     private String choice1;
     private String choice2;
@@ -18,7 +18,7 @@ public class Quiz implements Serializable {
     public Quiz() {
     }
 
-    public Quiz(int quizId, int genre, String question,
+    public Quiz(int quizId, String genre, String question,
                 String choice1, String choice2,
                 String choice3, String choice4,
                 int answer, String explanation) {
@@ -42,11 +42,11 @@ public class Quiz implements Serializable {
         this.quizId = quizId;
     }
 
-    public int getGenre() {
+    public String getGenre() {
         return genre;
     }
 
-    public void setGenre(int genre) {
+    public void setGenre(String genre) {
         this.genre = genre;
     }
 

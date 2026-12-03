@@ -1,5 +1,4 @@
-
-
+<%-- 元のJSPコード --%>
 <%-- <%@ page language="java" contentType="text/html; charset=UTF-8"  --%>
 <%--     pageEncoding="UTF-8" %> --%>
 <%-- <%@ taglib prefix="c" uri="jakarta.tags.core" %> --%>
@@ -14,7 +13,7 @@
 <%--       href="${pageContext.request.contextPath}/css/common.css"> --%>
 <!-- </head> -->
 <!-- <body> -->
-<!-- <h1>○○クイズへようこそ～～</h1> -->
+<!-- <h1>○○クイズへようこそ</h1> -->
 <!-- <p> -->
 <%-- <c:out value="${loginUser.name}" />さん、ログイン中 --%>
 <!-- </p> -->
@@ -39,7 +38,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>未定</title>
+<title>〇〇クイズ - ジャンル選択</title>
 <style>
 :root {
     --quiz-max-width: 700px;
@@ -81,48 +80,42 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* 上部ステータス */
-.quiz-header-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-    padding: 0 4px;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.quiz-title-badge {
-    font-size: 0.95rem;
-    font-weight: bold;
-    color: #475569;
-}
-
-.question-counter {
-    font-size: 0.95rem;
-    font-weight: bold;
-    color: #64748b;
-}
-
-/* タイトル・ログイン情報エリア（問題文エリアのデザインを応用） */
+/* タイトル・ログイン情報+左右イラストエリア */
 .question-box {
-    min-height: 120px;
+    min-height: 140px;
     background-color: #f8fafc;
     border: 2px solid #e2e8f0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-radius: var(--quiz-radius);
+}
+
+.hero-center {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 16px;
-    margin-bottom: 20px;
-    border-radius: var(--quiz-radius);
 }
 
 .question-text {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     font-weight: bold;
     color: #1e293b;
     text-align: center;
-    line-height: 1.5;
+    line-height: 1.4;
 }
 
 .login-status {
@@ -130,6 +123,22 @@ body {
     font-weight: bold;
     color: #475569;
     text-align: center;
+}
+
+.cat-illust {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* ジャンル案内文 */
+.genre-guide {
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    padding-left: 4px;
 }
 
 /* ジャンルリンクのグリッド配置 */
@@ -265,25 +274,47 @@ body {
 </head>
 <body>
 <main class="quiz-container">
-    <div class="quiz-header-info">
-        <span class="quiz-title-badge">ジャンル選択</span>
-        <span class="question-counter">全5ジャンル</span>
-    </div>
-
     <div class="question-box">
-        <h1 class="question-text">○○クイズへようこそ～～</h1>
-        <p class="login-status">
-            <c:out value="${loginUser.name}" />さん、ログイン中
-        </p>
-    </div>
+    	<img src="${pageContext.request.contextPath}/images/cat_maru.png"
+             alt="○の札を持つ猫のイラスト"
+             class="cat-illust">
 
-    <div class="choices-grid">
-        <a href="QuizServlet?genre=1" class="choice-btn">ジャンル1</a>
-        <a href="QuizServlet?genre=2" class="choice-btn">ジャンル2</a>
-        <a href="QuizServlet?genre=3" class="choice-btn">ジャンル3</a>
-        <a href="QuizServlet?genre=4" class="choice-btn">ジャンル4</a>
-        <a href="QuizServlet?genre=5" class="choice-btn">ジャンル5</a>
+<!--         <span class="quiz-title-badge">ジャンル選択</span> -->
+<!--         <span class="question-counter">全5ジャンル</span> -->
+
+	    <div class="hero-center">
+	        <h1 class="question-text">○○クイズへようこそ</h1>
+	        <p class="login-status">
+	            <c:out value="${loginUser.name}" />さん、ログイン中
+	        </p>
+	    </div>
+    
+	    <img src="${pageContext.request.contextPath}/images/cat_batsu.png"
+	             alt="×の札を持つ猫のイラスト"
+	             class="cat-illust">
     </div>
+    
+    <p class="genre-guide">
+        5つのジャンルから好きなクイズを選んで挑戦しよう！クイズは5問あるよ☆
+    </p>
+
+<!--    <div class="choices-grid">-->
+<!--        <a href="QuizServlet?genre=1" class="choice-btn">ジャンル1</a>-->
+<!--        <a href="QuizServlet?genre=2" class="choice-btn">ジャンル2</a>-->
+<!--        <a href="QuizServlet?genre=3" class="choice-btn">ジャンル3</a>-->
+<!--        <a href="QuizServlet?genre=4" class="choice-btn">ジャンル4</a>-->
+<!--        <a href="QuizServlet?genre=5" class="choice-btn">ジャンル5</a>-->
+<!--    </div>-->
+	<div class="choices-grid">
+    <c:forEach var="genre" items="${genreList}">
+        <c:url var="quizUrl" value="/QuizServlet">
+            <c:param name="genre" value="${genre}" />
+        </c:url>
+        <a href="${quizUrl}" class="choice-btn">
+            <c:out value="${genre}" />
+        </a>
+    </c:forEach>
+	</div>
 
     <div class="quiz-footer">
         <p class="last-score">
