@@ -14,6 +14,8 @@ public class User implements Serializable {
   }
   public String getName() { return name; }
   public String getPass() { return pass; }
-  public int getlastScore() { return lastScore; }
-
+  public int getLastScore() { return lastScore; }
+  public void setLastScore(int lastScore) {
+      this.lastScore = lastScore;
+  }
 }

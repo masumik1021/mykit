@@ -298,13 +298,23 @@ body {
         5つのジャンルから好きなクイズを選んで挑戦しよう！クイズは5問あるよ☆
     </p>
 
-    <div class="choices-grid">
-        <a href="QuizServlet?genre=1" class="choice-btn">ジャンル1</a>
-        <a href="QuizServlet?genre=2" class="choice-btn">ジャンル2</a>
-        <a href="QuizServlet?genre=3" class="choice-btn">ジャンル3</a>
-        <a href="QuizServlet?genre=4" class="choice-btn">ジャンル4</a>
-        <a href="QuizServlet?genre=5" class="choice-btn">ジャンル5</a>
-    </div>
+<!--    <div class="choices-grid">-->
+<!--        <a href="QuizServlet?genre=1" class="choice-btn">ジャンル1</a>-->
+<!--        <a href="QuizServlet?genre=2" class="choice-btn">ジャンル2</a>-->
+<!--        <a href="QuizServlet?genre=3" class="choice-btn">ジャンル3</a>-->
+<!--        <a href="QuizServlet?genre=4" class="choice-btn">ジャンル4</a>-->
+<!--        <a href="QuizServlet?genre=5" class="choice-btn">ジャンル5</a>-->
+<!--    </div>-->
+	<div class="choices-grid">
+    <c:forEach var="genre" items="${genreList}">
+        <c:url var="quizUrl" value="/QuizServlet">
+            <c:param name="genre" value="${genre}" />
+        </c:url>
+        <a href="${quizUrl}" class="choice-btn">
+            <c:out value="${genre}" />
+        </a>
+    </c:forEach>
+	</div>
 
     <div class="quiz-footer">
         <p class="last-score">

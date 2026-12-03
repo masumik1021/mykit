@@ -1,31 +1,145 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>クイズ画面</title>
+<!-- 共通CSSファイルを読み込み -->
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/quiz.css">
+<!-- ★ 不正解のときを確実に「青色」にするためのスタイル -->
+<style>
+	.feedback-container.incorrect {
+		border-color: #3b82f6 !important;
+		background-color: #eff6ff !important;
+	}
+	.feedback-badge.incorrect {
+		color: #1d4ed8 !important;
+		background-color: #dbeafe !important;
+		border-color: #3b82f6 !important;
+	}
+</style>
 </head>
 <body>
-	<h1>クイズ</h1>
 
-	<h2>第${quizModel.questionNo + 1}問</h2>
+	<div class="quiz-container">
+		
+		<!-- 上部ステータス -->
+		<div class="quiz-header-info">
+			<span class="quiz-title-badge">クイズ</span>
+			<span class="question-counter">第${quizModel.questionNo + 1}問</span>
+		</div>
 
-	<p>${quiz.question}</p>
+		<!-- 問題文エリア -->
+		<div class="question-box">
+			<p class="question-text">${quiz.question}</p>
+		</div>
 
-	<form action="QuizServlet" method="post">
+		<form action="QuizServlet" method="post">
 
-		<input type="radio" name="answer" value="1" required>
-		${quiz.choice1}<br> 
-		<input type="radio" name="answer" value="2">
-		${quiz.choice2}<br> 
-		<input type="radio" name="answer" value="3">
-		${quiz.choice3}<br> 
-		<input type="radio" name="answer" value="4">
-		${quiz.choice4}<br>
+			<!-- 4択ボタンの配置 -->
+			<div class="choices-grid">
+				<label class="choice-btn">
+					<input type="radio" name="answer" value="1" required style="margin-right: 10px;">
+					${quiz.choice1}
+				</label> 
+				<label class="choice-btn">
+					<input type="radio" name="answer" value="2" style="margin-right: 10px;">
+					${quiz.choice2}
+				</label> 
+				<label class="choice-btn">
+					<input type="radio" name="answer" value="3" style="margin-right: 10px;">
+					${quiz.choice3}
+				</label> 
+				<label class="choice-btn">
+					<input type="radio" name="answer" value="4" style="margin-right: 10px;">
+					${quiz.choice4}
+				</label>
+			</div>
 
-		<button type="submit">回答する</button>
+			<!-- フッター（回答ボタン） -->
+			<div class="quiz-footer">
 
-	</form>
+				<c:choose>
+
+					<%-- 未回答の場合 --%>
+					<c:when test="${sessionScope.isCorrect == null}">
+
+						<div class="last-score">
+							ステータス: <span class="score-num">進行中</span>
+						</div>
+
+						<button type="submit" name="action"
+								value="answer" class="next-btn">
+							回答する
+						</button>
+
+					</c:when>
+
+					<%-- 
+						==================================================
+						【残しておきたい元のコード（JSPコメントで保護しています）】
+						==================================================
+						<c:otherwise>
+							<div>
+								<c:choose>
+									<c:when test="${sessionScope.isCorrect}">
+										正解！
+									</c:when>
+									<c:otherwise>
+										不正解！
+									</c:otherwise>
+								</c:choose>
+								<p>${quiz.explanation}</p>
+							</div>
+							<button type="submit" name="action"
+									value="next" class="next-btn" formnovalidate>
+								次へ
+							</button>
+						</c:otherwise>
+					--%>
+
+					<%-- 回答済みの場合（新しく動かすコード） --%>
+					<c:otherwise>
+
+						<%-- ★ 安全にクラスを切り替える変数定義 --%>
+						<c:set var="feedbackClass" value="feedback-container show" />
+						<c:if test="${!sessionScope.isCorrect}">
+							<c:set var="feedbackClass" value="feedback-container show incorrect" />
+						</c:if>
+
+						<div class="${feedbackClass}">
+							<div class="feedback-header">
+								<c:choose>
+									<c:when test="${sessionScope.isCorrect}">
+										<span class="feedback-badge">正解！</span>
+									</c:when>
+									<c:otherwise>
+										<span class="feedback-badge incorrect">残念、不正解です……</span>
+									</c:otherwise>
+								</c:choose>
+							</div>
+
+							<div class="feedback-text">
+								<p>${quiz.explanation}</p>
+							</div>
+						</div>
+
+						<button type="submit" name="action"
+								value="next" class="next-btn" formnovalidate>
+							次へ
+						</button>
+
+					</c:otherwise>
+
+				</c:choose>
+
+			</div>
+
+		</form>
+
+	</div>
+
 </body>
 </html>

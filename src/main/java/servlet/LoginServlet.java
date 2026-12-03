@@ -47,10 +47,9 @@ public class LoginServlet extends HttpServlet {
 		    HttpSession session = request.getSession();
 		    session.setAttribute("loginUser", loginUser);
 
-		    //問題選択画面にフォワード
-		    RequestDispatcher dispatcher =
-		    		request.getRequestDispatcher("/WEB-INF/jsp/quizmain.jsp");
-		    dispatcher.forward(request, response);
+		    //クイズメインサーブレットにリダイレクト
+		    response.sendRedirect(request.getContextPath() + "/QuizMainServlet");
+		    
 	} else {
         // ログイン失敗画面に移動
         RequestDispatcher dispatcher =

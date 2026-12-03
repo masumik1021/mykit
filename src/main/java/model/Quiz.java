@@ -6,7 +6,7 @@ public class Quiz implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
     private int quizId;
-    private int genre;
+    private String genre;
     private String question;
     private String choice1;
     private String choice2;
@@ -18,7 +18,7 @@ public class Quiz implements Serializable {
     public Quiz() {
     }
 
-    public Quiz(int quizId, int genre, String question,
+    public Quiz(int quizId, String genre, String question,
                 String choice1, String choice2,
                 String choice3, String choice4,
                 int answer, String explanation) {
@@ -42,11 +42,11 @@ public class Quiz implements Serializable {
         this.quizId = quizId;
     }
 
-    public int getGenre() {
+    public String getGenre() {
         return genre;
     }
 
-    public void setGenre(int genre) {
+    public void setGenre(String genre) {
         this.genre = genre;
     }
 
@@ -104,5 +104,17 @@ public class Quiz implements Serializable {
 
     public void setExplanation(String explanation) {
         this.explanation = explanation;
+    }
+    
+    
+ // ★ 追加：正解の番号（1〜4）に対応する選択肢のテキストを返すメソッド
+    public String getCorrectAnswerText() {
+        switch (this.answer) {
+            case 1: return this.choice1;
+            case 2: return this.choice2;
+            case 3: return this.choice3;
+            case 4: return this.choice4;
+            default: return "";
+        }
     }
 }
