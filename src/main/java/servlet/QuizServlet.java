@@ -46,14 +46,15 @@ public class QuizServlet extends HttpServlet {
 	    //セッションスコープに保存
 	    HttpSession session = request.getSession();
 	    session.setAttribute("quizModel", quizModel);
+	    session.removeAttribute("isCorrect");
 	    
-	 // 現在の問題番号を取得
+	    // 現在の問題番号を取得
 	    int questionNo = quizModel.getQuestionNo();
-	 // 該当する問題を取得
+	    // 該当する問題を取得
 	    Quiz quiz = quizList.get(questionNo);
-	 // リクエストスコープに保存
+	    // リクエストスコープに保存
 	    request.setAttribute("quiz", quiz);
-	 // フォワード
+	    // フォワード
 	    RequestDispatcher dispatcher =
 	            request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp");
 	    dispatcher.forward(request, response);
@@ -62,67 +63,120 @@ public class QuizServlet extends HttpServlet {
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		//回答番号を受け取り
-		int answer = Integer.parseInt(request.getParameter("answer"));
-		// セッションスコープからクイズモデルを取得
-		HttpSession session = request.getSession();
-		QuizModel quizModel = (QuizModel) session.getAttribute("quizModel");	
-		
-		// 現在の問題番号を取得
-		int questionNo = quizModel.getQuestionNo();
-		// 問題リストを取得
-		List<Quiz> quizList = quizModel.getQuizList();
-		// 現在の問題を取得
-		Quiz quiz = quizList.get(questionNo);
-		
-		// 正誤判定・スコア加算
-		AnswerQuizLogic answerQuizLogic = new AnswerQuizLogic();
-		answerQuizLogic.execute(answer, quiz, quizModel);
-		
-		//次の問題への処理
-		//問題番号を進める
-		questionNo++;
-		quizModel.setQuestionNo(questionNo);
-		//クイズ終了判定
-		if (questionNo >= quizList.size()) {
-		    // クイズ終了
-			
-			 // ログインユーザーを取得
-		    User loginUser = (User) session.getAttribute("loginUser");
+	protected void doPost(HttpServletRequest request,
+	        HttpServletResponse response)
+	        throws ServletException, IOException {
 
-		    // ユーザーIDと今回の得点を取得
-		    String name = loginUser.getName();
-		    int score = quizModel.getScore();
+	    // 操作の種類を受け取り
+	    String action = request.getParameter("action");
 
-		    // DBの前回得点を更新
-		    UpdateScoreLogic updateScoreLogic = new UpdateScoreLogic();
-		    boolean isUpdated = updateScoreLogic.execute(name, score);
+	    // セッションスコープから情報を取得
+	    HttpSession session = request.getSession();
+	    QuizModel quizModel = (QuizModel) session.getAttribute("quizModel");
+	    User loginUser = (User) session.getAttribute("loginUser");
 
-		    // 更新成功時、セッション内のユーザー情報も更新
-		    if (isUpdated) {
-		        loginUser.setLastScore(score);
-		    } else {
-		        System.out.println("得点の更新に失敗しました");
-		    }
+	    // ログイン・クイズ進行状態の確認
+	    if (loginUser == null || quizModel == null) {
+	        response.sendRedirect(request.getContextPath() + "/QuizMainServlet");
+	        return;
+	    }
 
-			// 結果画面へフォワード
-		    RequestDispatcher dispatcher =
-		            request.getRequestDispatcher("/WEB-INF/jsp/quizresult.jsp");
-		    dispatcher.forward(request, response);
+	    // 現在の問題番号と問題リストを取得
+	    int questionNo = quizModel.getQuestionNo();
+	    List<Quiz> quizList = quizModel.getQuizList();
 
-		} else {
-		    // // 次の問題を取得
-		    Quiz nextQuiz = quizList.get(questionNo);
+	    // クイズ終了後の再送信対策
+	    if (questionNo >= quizList.size()) {
+	        response.sendRedirect(request.getContextPath() + "/QuizMainServlet");
+	        return;
+	    }
 
-		    // リクエストスコープに保存
-		    request.setAttribute("quiz", nextQuiz);
+	    // 現在の問題を取得
+	    Quiz quiz = quizList.get(questionNo);
 
-		    // クイズ画面へフォワード
-		    RequestDispatcher dispatcher =
-		            request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp");
-		    dispatcher.forward(request, response);
-		}
+	    if ("answer".equals(action)) {
+
+	        // まだ回答していない場合のみ処理
+	        if (session.getAttribute("isCorrect") == null) {
+
+	            // 回答番号を受け取り
+	            int answer = Integer.parseInt(request.getParameter("answer"));
+
+	            // 正誤判定・スコア加算
+	            AnswerQuizLogic answerQuizLogic = new AnswerQuizLogic();
+	            boolean isCorrect =
+	                    answerQuizLogic.execute(answer, quiz, quizModel);
+
+	            // 正誤判定結果をセッションに保存
+	            session.setAttribute("isCorrect", isCorrect);
+	        }
+
+	        // 現在の問題をリクエストスコープに保存
+	        request.setAttribute("quiz", quiz);
+
+	        // 同じ問題画面へフォワード
+	        RequestDispatcher dispatcher =
+	                request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp");
+	        dispatcher.forward(request, response);
+
+	    } else if ("next".equals(action)) {
+
+	        // 未回答の場合は次の問題に進ませない
+	        if (session.getAttribute("isCorrect") == null) {
+	            request.setAttribute("quiz", quiz);
+
+	            RequestDispatcher dispatcher =
+	                    request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp");
+	            dispatcher.forward(request, response);
+	            return;
+	        }
+
+	        // 正誤判定結果を削除
+	        session.removeAttribute("isCorrect");
+
+	        // 問題番号を進める
+	        questionNo++;
+	        quizModel.setQuestionNo(questionNo);
+
+	        // クイズ終了判定
+	        if (questionNo >= quizList.size()) {
+
+	            // ユーザーIDと今回の得点を取得
+	            String name = loginUser.getName();
+	            int score = quizModel.getScore();
+
+	            // DBの前回得点を更新
+	            UpdateScoreLogic updateScoreLogic = new UpdateScoreLogic();
+	            boolean isUpdated = updateScoreLogic.execute(name, score);
+
+	            // セッション内のユーザー情報も更新
+	            if (isUpdated) {
+	                loginUser.setLastScore(score);
+	            } else {
+	                System.out.println("得点の更新に失敗しました");
+	            }
+
+	            // 結果画面へフォワード
+	            RequestDispatcher dispatcher =
+	                    request.getRequestDispatcher("/WEB-INF/jsp/quizresult.jsp");
+	            dispatcher.forward(request, response);
+
+	        } else {
+
+	            // 次の問題を取得
+	            Quiz nextQuiz = quizList.get(questionNo);
+
+	            // リクエストスコープに保存
+	            request.setAttribute("quiz", nextQuiz);
+
+	            // クイズ画面へフォワード
+	            RequestDispatcher dispatcher =
+	                    request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp");
+	            dispatcher.forward(request, response);
+	        }
+
+	    } else {
+	        response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+	    }
 	}
-
-}
+}	
