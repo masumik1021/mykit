@@ -170,7 +170,7 @@ body {
 .feedback-badge {
     display: inline-block;
     background-color: #d1fae5;
-    color: #065f46;
+    color: rgb(217, 38, 141);
     font-weight: bold;
     font-size: 1.05rem;
     padding: 4px 14px;
@@ -253,6 +253,13 @@ body {
     transform: translateY(-2px);
 }
 
+.cat-icon {
+    height: 90px;      /* ボタンの高さに合わせて調整（大きすぎるときはここを小さくします） */
+    max-height: 95px;
+    width: auto;       /* 縦横比を維持 */
+    object-fit: contain;
+    vertical-align: middle;
+}
 /* ==========================================
    レスポンシブ対応（スマホ幅：600px以下）
    ========================================== */
@@ -274,4 +281,58 @@ body {
     .next-btn {
         width: 100%;
     }
+}
+
+.cat-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: 50px;   
+    margin-right: auto; 
+}
+
+.cat-icon {
+    height: 75px;
+    max-height: 85px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* 明るい茶色の「考え中」吹き出し */
+.cat-speech {
+    position: relative;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #78350f;              /* 落ち着いた温かみのある濃いブラウン文字 */
+    background-color: #fef3c7;   /* やわらかい明るいブラウン（クリーム系）背景 */
+    padding: 10px 18px;
+    border-radius: 30px;         /* まんまる可愛い形 */
+    border: 2px solid #d97706;   /* 明るい茶色の枠線 */
+    box-shadow: 0 3px 6px rgba(217, 119, 6, 0.15);
+}
+
+/* 考え中の小さい丸（大） */
+.cat-speech::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    bottom: 8px;
+    width: 10px;
+    height: 10px;
+    background-color: #fef3c7;
+    border: 2px solid #d97706;
+    border-radius: 50%;
+}
+
+/* 考え中の小さい丸（小） */
+.cat-speech::after {
+    content: "";
+    position: absolute;
+    left: -20px;
+    bottom: 3px;
+    width: 6px;
+    height: 6px;
+    background-color: #fef3c7;
+    border: 2px solid #d97706;
+    border-radius: 50%;
 }
