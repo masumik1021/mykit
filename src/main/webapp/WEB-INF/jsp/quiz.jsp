@@ -41,19 +41,27 @@
 			<!-- 4択ボタンの配置 -->
 			<div class="choices-grid">
 				<label class="choice-btn">
-					<input type="radio" name="answer" value="1" required style="margin-right: 10px;">
+					<input type="radio" name="answer" value="1" required style="margin-right: 10px;"
+					${sessionScope.selectedAnswer == 1 ? 'checked' : ''}
+            		${sessionScope.isCorrect != null ? 'disabled' : ''}>
 					${quiz.choice1}
 				</label> 
 				<label class="choice-btn">
-					<input type="radio" name="answer" value="2" style="margin-right: 10px;">
+					<input type="radio" name="answer" value="2" style="margin-right: 10px;"
+					${sessionScope.selectedAnswer == 2 ? 'checked' : ''}
+            		${sessionScope.isCorrect != null ? 'disabled' : ''}>
 					${quiz.choice2}
 				</label> 
 				<label class="choice-btn">
-					<input type="radio" name="answer" value="3" style="margin-right: 10px;">
+					<input type="radio" name="answer" value="3" style="margin-right: 10px;"
+					${sessionScope.selectedAnswer == 3 ? 'checked' : ''}
+            		${sessionScope.isCorrect != null ? 'disabled' : ''}>
 					${quiz.choice3}
 				</label> 
 				<label class="choice-btn">
-					<input type="radio" name="answer" value="4" style="margin-right: 10px;">
+					<input type="radio" name="answer" value="4" style="margin-right: 10px;"
+					${sessionScope.selectedAnswer == 4 ? 'checked' : ''}
+            		${sessionScope.isCorrect != null ? 'disabled' : ''}>
 					${quiz.choice4}
 				</label>
 			</div>
@@ -79,7 +87,7 @@
 						<button type="submit" name="action"
 								value="answer" class="next-btn">
 							回答する
-						
+						</button>
 
 					</c:when>
 

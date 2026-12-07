@@ -1,6 +1,7 @@
 package model;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 public class QuizModel implements Serializable {
@@ -9,6 +10,7 @@ public class QuizModel implements Serializable {
     private int questionNo;
     private int score;
     private List<Quiz> quizList;
+    private List<Boolean> correctList;
 
     // コンストラクタ
     public QuizModel(String genre, List<Quiz> quizList) {
@@ -16,6 +18,7 @@ public class QuizModel implements Serializable {
         this.quizList = quizList;
         this.questionNo = 0;
         this.score = 0;
+        this.correctList = new ArrayList<>();
     }
 
     // getter
@@ -33,6 +36,10 @@ public class QuizModel implements Serializable {
 
     public List<Quiz> getQuizList() {
         return quizList;
+    }
+    
+    public List<Boolean> getCorrectList() {
+        return correctList;
     }
 
     // setter

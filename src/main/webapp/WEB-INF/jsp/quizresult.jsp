@@ -59,6 +59,8 @@
 	padding: 4px 14px;
 	border-radius: 50px;
 	font-size: 0.9rem;
+	white-space: nowrap;
+	flex-shrink: 0;
 }
 
 .badge-wrong {
@@ -68,6 +70,8 @@
 	padding: 4px 14px;
 	border-radius: 50px;
 	font-size: 0.9rem;
+	white-space: nowrap;
+	flex-shrink: 0;
 }
 
 .result-footer {
@@ -115,7 +119,7 @@ mix-blend-mode:multiply;
 		
 		<%--7割以上の時 --%>
 		<c:when test="${quizModel.questionNo > 0 && (quizModel.score * 100 / quizModel.questionNo) >= 70}">
-		<div style="text-algin: center; margin-top:8px;">
+		<div style="text-align: center; margin-top:8px;">
 		<img src="${pageContext.request.contextPath}/images/cat_good.png" alt="おしい！あと少しにゃ！" style="width: 180px; height: auto; border-radius: 12px;">
 		</div>
 		</c:when>
@@ -138,15 +142,15 @@ mix-blend-mode:multiply;
 
 				<%--正誤判定のプロパティ名（いったん仮値） --%>
 				
-				<%-- <c:choose>
-				<c:when test="${quiz.correct}">
+				<c:choose>
+				<c:when test="${quizModel.correctList[status.index]}">
 				<span class="badge-correct">〇 正解</span>
 				</c:when>
 				<c:otherwise>
 				<span class="badge-wrong">× 不正解</span>
 				</c:otherwise>
-				</c:choose>--%>
-				<span>正誤表示（未実装）</span>
+				</c:choose>
+				<%-- <span>正誤表示（未実装）</span>--%>
 				</li>
 			</c:forEach>
 		</ul>

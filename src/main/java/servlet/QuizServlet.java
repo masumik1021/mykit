@@ -52,8 +52,9 @@ public class QuizServlet extends HttpServlet {
 	    //セッションスコープに保存
 	    HttpSession session = request.getSession();
 	    session.setAttribute("quizModel", quizModel);
+	    //セッションに保存されている情報を削除
 	    session.removeAttribute("isCorrect");
-	    
+	    session.removeAttribute("selectedAnswer");
 	    // 現在の問題番号を取得
 	    int questionNo = quizModel.getQuestionNo();
 	    // 該当する問題を取得
@@ -110,11 +111,15 @@ public class QuizServlet extends HttpServlet {
 
 	            // 回答番号を受け取り
 	            int answer = Integer.parseInt(request.getParameter("answer"));
-
+	            // 選択した回答番号を保持（追加）
+	            session.setAttribute("selectedAnswer", answer);
+	            
 	            // 正誤判定・スコア加算
 	            AnswerQuizLogic answerQuizLogic = new AnswerQuizLogic();
 	            boolean isCorrect =
 	                    answerQuizLogic.execute(answer, quiz, quizModel);
+	            // 正誤判定結果をリストに追加（今回追加）
+	            quizModel.getCorrectList().add(isCorrect);
 
 	            // 正誤判定結果をセッションに保存
 	            session.setAttribute("isCorrect", isCorrect);
@@ -142,7 +147,7 @@ public class QuizServlet extends HttpServlet {
 
 	        // 正誤判定結果を削除
 	        session.removeAttribute("isCorrect");
-
+	        session.removeAttribute("selectedAnswer");
 	        // 問題番号を進める
 	        questionNo++;
 	        quizModel.setQuestionNo(questionNo);
