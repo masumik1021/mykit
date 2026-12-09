@@ -10,9 +10,8 @@ import model.User;
 
 public class UserDAO {
 
-    private final String JDBC_URL =
-        "jdbc:mysql://localhost:3306/keg_db";
-
+    //private final String JDBC_URL ="jdbc:mysql://localhost:3306/keg_db";
+    private final String JDBC_URL = "jdbc:mysql://192.168.1.29:3306/keg_db";
     private final String DB_USER = "keg_user";
     private final String DB_PASS = "keg_pass";
 
