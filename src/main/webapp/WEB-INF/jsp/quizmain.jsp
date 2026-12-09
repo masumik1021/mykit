@@ -46,14 +46,15 @@
     --choice-min-height: 70px;
 
     /* 全体の背景：目に優しいパステルイエロー */
-    --bg-main: #fefce8;
+    --bg-main: #FEFCE8;
 
-    /* 5色ボタン・ブロックの色味（画像イメージに合わせたパステルカラー） */
-    --color-pink: #fbcfe8;
-    --color-yellow: #fde047;
-    --color-green: #bbf7d0;
-    --color-blue: #bae6fd;
-    --color-purple: #e9d5ff;
+    /* 6色ボタン・ブロックの色味（画像イメージに合わせたパステルカラー） */
+    --color-red: #FF9999;
+    --color-pink: #FBCFE8;
+    --color-black: #CCCCCC;
+    --color-yellow: #FDE047;
+    --color-green: #BBF7D0;
+    --color-blue: #38BDF8;
 }
 
 * {
@@ -169,34 +170,33 @@ body {
 }
 
 .choice-btn:nth-child(1) {
-    background-color: var(--color-pink);
-    border-color: #f472b6;
+    background-color: var(--color-red);
+    border-color: #FF3232;
 }
 
 .choice-btn:nth-child(2) {
-    background-color: var(--color-yellow);
-    border-color: #facc15;
+    background-color: var(--color-pink);
+    border-color: #F472B6;
 }
 
 .choice-btn:nth-child(3) {
-    background-color: var(--color-green);
-    border-color: #4ade80;
+    background-color: var(--color-black);
+    border-color: #999999;
 }
 
 .choice-btn:nth-child(4) {
-    background-color: var(--color-blue);
-    border-color: #38bdf8;
+    background-color: var(--color-yellow);
+    border-color: #FACC15;
 }
 
 .choice-btn:nth-child(5) {
-    background-color: var(--color-purple);
-    border-color: #c084fc;
+    background-color: var(--color-green);
+    border-color: #4ADE80;
 }
 
-/* 6つ目以降もパステル色を循環させる場合 */
 .choice-btn:nth-child(6) {
-    background-color: var(--color-pink);
-    border-color: #f472b6;
+    background-color: var(--color-blue);
+    border-color: #38BDF8;
 }
 
 .choice-btn:hover {
@@ -301,7 +301,7 @@ body {
     </div>
     
     <p class="genre-guide">
-        5つのジャンルから好きなクイズを選んで挑戦しよう！クイズは5問あるよ☆
+        6つのジャンルから好きなクイズを選んで挑戦しよう！クイズは5問あるよ☆
     </p>
 
 <!--    <div class="choices-grid">-->
@@ -330,14 +330,14 @@ body {
     </div>
 </main>
 
-<audio id="gongSound" src="${pageContext.request.contextPath}/audio/gong.mp3" preload="auto"></audio>
+<audio id="dedenSound" src="${pageContext.request.contextPath}/audio/deden.mp3" preload="auto"></audio>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-    const gongSound = document.getElementById("gongSound");
+    const dedenSound = document.getElementById("dedenSound");
     const genreButtons = document.querySelectorAll(".choices-grid .choice-btn");
 
-    if (!gongSound || genreButtons.length === 0) {
+    if (!dedenSound || genreButtons.length === 0) {
         return;
     }
 
@@ -351,6 +351,8 @@ document.addEventListener("DOMContentLoaded", function () {
             e.preventDefault();
 
             let navigated = false;
+			let fallbackTimer = null;
+            
             const goNext = function () {
                 if (!navigated) {
                     navigated = true;
@@ -358,25 +360,33 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             };
 
-            gongSound.currentTime = 0;
-            const playPromise = gongSound.play();
+         	// 念のため、前のクリックのタイマーや再生状態があればリセット
+            dedenSound.pause();
+            dedenSound.currentTime = 0;
 
-            const fallbackTimer = setTimeout(goNext, 800);
+         // 2秒後に音声を再生
+         	const playTimer = setTimeout(function () {}
+            const playPromise = dedenSound.play();
 
-            gongSound.addEventListener("ended", function () {
-                clearTimeout(fallbackTimer);
+         // 音声再生開始から一定時間後に遷移する保険（deden.mp3の長さに合わせて調整）
+            fallbackTimer = setTimeout(goNext, 1200);
+
+            dedenSound.addEventListener("ended", function () {
                 goNext();
             }, { once: true });
 
             if (playPromise && typeof playPromise.catch === "function") {
                 playPromise.catch(function () {
-                    clearTimeout(fallbackTimer);
                     goNext();
                 });
             }
-        });
+        }, 2000);
+
+         // もし2秒待たずに別操作で抜ける場合などに備え必要なら playTimer を管理
+         void playTimer;
     });
 });
+    });    
 </script>
 
 </body>
