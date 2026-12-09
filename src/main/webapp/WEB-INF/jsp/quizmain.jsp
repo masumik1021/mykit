@@ -20,7 +20,7 @@
 <!-- <p><a href="QuizServlet?genre=1">ジャンル1</a></p> -->
 <!-- <p><a href="QuizServlet?genre=2">ジャンル2</a></p> -->
 <!-- <p><a href="QuizServlet?genre=3">ジャンル3</a></p> -->
-<!-- <p><a href="QuizServlet?genre=4">ジャンル4</a></p> -->
+<!-- <p><a href="QuizServlet?genre=4">ジャンル4</a></p> --+>
 <!-- <p><a href="QuizServlet?genre=5">ジャンル5</a></p> -->
 
 <%-- <p>前回は、<c:out value="${loginUser.lastScore}"/>点でした。</p> --%>
@@ -329,5 +329,55 @@ body {
         <a href="Logout" class="next-btn">ログアウト</a>
     </div>
 </main>
+
+<audio id="gongSound" src="${pageContext.request.contextPath}/audio/gong.mp3" preload="auto"></audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const gongSound = document.getElementById("gongSound");
+    const genreButtons = document.querySelectorAll(".choices-grid .choice-btn");
+
+    if (!gongSound || genreButtons.length === 0) {
+        return;
+    }
+
+    genreButtons.forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+            const targetUrl = btn.getAttribute("href");
+            if (!targetUrl) {
+                return;
+            }
+
+            e.preventDefault();
+
+            let navigated = false;
+            const goNext = function () {
+                if (!navigated) {
+                    navigated = true;
+                    window.location.href = targetUrl;
+                }
+            };
+
+            gongSound.currentTime = 0;
+            const playPromise = gongSound.play();
+
+            const fallbackTimer = setTimeout(goNext, 800);
+
+            gongSound.addEventListener("ended", function () {
+                clearTimeout(fallbackTimer);
+                goNext();
+            }, { once: true });
+
+            if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(function () {
+                    clearTimeout(fallbackTimer);
+                    goNext();
+                });
+            }
+        });
+    });
+});
+</script>
+
 </body>
 </html>
