@@ -8,20 +8,21 @@
 <title>クイズ画面</title>
 <!-- 共通CSSファイルを読み込み -->
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/quiz.css">
-<!-- ★ 不正解のときを確実に「青色」にするためのスタイル -->
-<style>
-	.feedback-container.incorrect {
-		border-color: #3b82f6 !important;
-		background-color: #eff6ff !important;
-	}
-	.feedback-badge.incorrect {
-		color: #1d4ed8 !important;
-		background-color: #dbeafe !important;
-		border-color: #3b82f6 !important;
-	}
-</style>
+
 </head>
 <body>
+
+<%--<div class="quiz-wrapper">
+<div class="hint-box">
+		<%-- ★ 肉球ボタンに id="hintBtn" とクラス・disabled制御を追加 --%>
+<%--		<button type="button" id="hintBtn" class="hint-btn"
+			<c:if test="${sessionScope.isCorrect != null}">disabled</c:if>>
+			<img src="${pageContext.request.contextPath}/images/nikukyu_mike.png" alt="肉球" class="hint-paw-img">
+			<span class="hint-label">ヒント</span>
+		</button>
+</div> --%>
+
+
 
 	<div class="quiz-container">
 		
@@ -37,10 +38,10 @@
 		</div>
 
 		<form action="QuizServlet" method="post">
-	<p>hiddenChoices：
+<%--	<p>hiddenChoices：
     ${sessionScope.hiddenChoices}
 </p>
-<p>hiddenChoices：${sessionScope.hiddenChoices}</p>
+<p>hiddenChoices：${sessionScope.hiddenChoices}</p>--%>
 
 			<!-- 4択ボタンの配置 -->
 			<div class="choices-grid">
@@ -87,7 +88,7 @@
 					
 					<c:when test="${sessionScope.isCorrect == null}">
 					
-					<%-- ★ここを修正：余白用タグを削除し、猫と吹き出しだけにする --%>
+					<%-- 余白用タグを削除し、猫と吹き出しだけにする --%>
     <div class="cat-area">
         <img src="${pageContext.request.contextPath}/images/cat3_1_question.png" 
              alt="猫のイラスト" 
@@ -109,46 +110,31 @@
 
 					</c:when>
 
-					<%-- 
-						==================================================
-						【残しておきたい元のコード（保護しています）】
-						==================================================
-						<c:otherwise>
-							<div>
-								<c:choose>
-									<c:when test="${sessionScope.isCorrect}">
-										正解！
-									</c:when>
-									<c:otherwise>
-										不正解！
-									</c:otherwise>
-								</c:choose>
-								<p>${quiz.explanation}</p>
-							</div>
-							<button type="submit" name="action"
-									value="next" class="next-btn" formnovalidate>
-								次へ
-							</button>
-						</c:otherwise>
-					--%>
+					
 
 					<%-- 回答済みの場合（新しく動かすコード） --%>
 					<c:otherwise>
 
-						<%-- ★ 安全にクラスを切り替える変数定義 --%>
+						<%-- ★ ここから追加・変更（元のコードはコメントアウトで残しています） --%>
+						<%--
 						<c:set var="feedbackClass" value="feedback-container show" />
 						<c:if test="${!sessionScope.isCorrect}">
 							<c:set var="feedbackClass" value="feedback-container show incorrect" />
 						</c:if>
+						--%>
+						<c:set var="feedbackClass" value="feedback-container show ${sessionScope.isCorrect ? 'correct' : 'incorrect'}" />
+						<c:set var="badgeClass" value="feedback-badge ${sessionScope.isCorrect ? 'correct' : 'incorrect'}" />
 
 						<div class="${feedbackClass}">
 							<div class="feedback-header">
 								<c:choose>
 									<c:when test="${sessionScope.isCorrect}">
-										<span class="feedback-badge">正解！</span>
+										<%-- <span class="feedback-badge">正解！</span> --%>
+										<span class="${badgeClass}">正解！</span>
 									</c:when>
 									<c:otherwise>
-										<span class="feedback-badge incorrect">残念、不正解です……</span>
+										<%-- <span class="feedback-badge incorrect">残念、不正解です……</span> --%>
+										<span class="${badgeClass}">残念、不正解です……</span>
 									</c:otherwise>
 								</c:choose>
 							</div>
@@ -157,6 +143,8 @@
 								<p>${quiz.explanation}</p>
 							</div>
 						</div>
+						
+						
 
 						<button type="submit" name="action"
 								value="next" class="next-btn" formnovalidate>

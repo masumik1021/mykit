@@ -152,10 +152,12 @@ body {
     width: 100%;
     margin-top: 20px;
     padding: 20px;
-    background-color: #f0fdf4; /* 清潔感のある薄いグリーン */
-    border: 2px solid #34d399;
+    background-color: #fef2f2; 
+    border: 2px solid #ef4444;
     border-radius: var(--quiz-radius);
+
 }
+
 
 .feedback-container.show {
     display: block;
@@ -166,16 +168,14 @@ body {
     margin-bottom: 10px;
 }
 
-/* 「正解！」の文字デザイン */
 .feedback-badge {
     display: inline-block;
-    background-color: #d1fae5;
-    color: rgb(217, 38, 141);
+    padding: 4px 12px;
+    border-radius: 9999px;
+    border: 1.5px solid transparent;
+    font-size: 0.9rem;
     font-weight: bold;
-    font-size: 1.05rem;
-    padding: 4px 14px;
-    border-radius: 50px;
-    border: 1px solid #34d399;
+    line-height: 1.4;
 }
 
 .feedback-text {
@@ -184,7 +184,7 @@ body {
     line-height: 1.6;
 }
 
-/* ★ 不正解時のデザイン（青色系に変更） */
+/* ★ 不正解時解説表示のデザイン（青色系） */
 .feedback-container.incorrect {
     background-color: #eff6ff; /* 薄いブルーの背景 */
     border-color: #3b82f6;     /* 青色の枠線 */
@@ -203,6 +203,18 @@ body {
     margin-bottom: 8px;
 }
 
+
+/* ★ 正解時解説表示のデザイン（赤系） */
+.feedback-container.correct {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+}
+
+.feedback-badge.correct {
+    color: #b91c1c;
+    background-color: #fee2e2;
+    border-color: #ef4444;
+}
 
 
 /* ==========================================
@@ -298,7 +310,7 @@ body {
     object-fit: contain;
 }
 
-/* 明るい茶色の「考え中」吹き出し */
+/* 明るい茶色のねこちゃん「考え中」吹き出し */
 .cat-speech {
     position: relative;
     font-size: 0.9rem;
@@ -336,3 +348,40 @@ body {
     border: 2px solid #d97706;
     border-radius: 50%;
 }
+
+
+/* 肉球ヒントボックス */
+.quiz-wrapper {
+	position: relative;
+	display: inline-block;
+	margin-top: 44px;
+}
+
+.hint-box {
+	position: absolute;
+	top: -44px;
+	right: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 14px;
+	background-color: #fffbeb;
+	border: 2px solid #f59e0b;
+	border-radius: 12px;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.hint-paw-img {
+	width: 24px;
+	height: 24px;
+	object-fit: contain;
+}
+
+.hint-label {
+	font-size: 0.95rem;
+	font-weight: bold;
+	color: #78350f;
+}
+
