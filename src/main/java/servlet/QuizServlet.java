@@ -1,6 +1,8 @@
 package servlet;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import jakarta.servlet.RequestDispatcher;
@@ -17,7 +19,6 @@ import model.Quiz;
 import model.QuizModel;
 import model.UpdateScoreLogic;
 import model.User;
-
 /**
  * Servlet implementation class Quiz
  */
@@ -55,6 +56,9 @@ public class QuizServlet extends HttpServlet {
 	    //セッションに保存されている情報を削除
 	    session.removeAttribute("isCorrect");
 	    session.removeAttribute("selectedAnswer");
+	 // ヒント機能の初期化
+	    session.setAttribute("hintUsed", false);
+	    session.removeAttribute("hiddenChoices");
 	    // 現在の問題番号を取得
 	    int questionNo = quizModel.getQuestionNo();
 	    // 該当する問題を取得
@@ -103,7 +107,66 @@ public class QuizServlet extends HttpServlet {
 	    Quiz quiz = quizList.get(questionNo);
 	    //猫のセリフを設定
 	    request.setAttribute("catMessage", MESSAGES[questionNo]);
+	    if("hint".equals(action)) {
+	    	if (Boolean.TRUE.equals(session.getAttribute("hintUsed"))) {
+	            request.setAttribute("quiz", quiz);
+	            request.setAttribute("catMessage", MESSAGES[questionNo]);
 
+	            request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp")
+	                   .forward(request, response);
+	            return;
+	        }
+	    	 if (session.getAttribute("isCorrect") != null) {
+	    	        response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+	    	        return;
+	    	    }
+	    	
+	    	
+	    		//正解番号を取得
+	    		int correctAnswer = quiz.getAnswer();
+	    	//正解以外の選択肢を格納
+	    		 List<Integer> wrongChoices = new ArrayList<>();
+
+	    	        for (int i = 1; i <= 4; i++) {
+
+	    	            if (i != correctAnswer) {
+	    	                wrongChoices.add(i);
+	    	            }
+	    	        }
+
+	    	        // ランダムに並び替える
+	    	        Collections.shuffle(wrongChoices);
+
+	    	        // 非表示にする選択肢を2つ取得
+	    	        List<Integer> hiddenChoices =
+	    	                new ArrayList<>(wrongChoices.subList(0, 2));
+
+	    	        // 非表示にする選択肢をセッションに保存
+	    	        session.setAttribute("hiddenChoices", hiddenChoices);
+	    	        //各選択肢を非表示にするか判定
+	    	        session.setAttribute("hide1", hiddenChoices.contains(1));
+	    	        session.setAttribute("hide2", hiddenChoices.contains(2));
+	    	        session.setAttribute("hide3", hiddenChoices.contains(3));
+	    	        session.setAttribute("hide4", hiddenChoices.contains(4));
+	    	        // ヒントを使用済みにする
+	    	        session.setAttribute("hintUsed", Boolean.TRUE);
+	    	        //確認用
+	    	        System.out.println("ヒント処理後：" + session.getAttribute("hintUsed"));
+	    	        System.out.println("非表示選択肢：" + hiddenChoices);
+	    	        System.out.println("hide1：" + session.getAttribute("hide1"));
+	    	        System.out.println("hide2：" + session.getAttribute("hide2"));
+	    	        System.out.println("hide3：" + session.getAttribute("hide3"));
+	    	        System.out.println("hide4：" + session.getAttribute("hide4"));
+	    	    
+	    	 request.setAttribute("quiz", quiz);
+	    	    request.setAttribute("catMessage", MESSAGES[questionNo]);
+
+	    	    RequestDispatcher dispatcher =
+	    	        request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp");
+
+	    	    dispatcher.forward(request, response);
+	    	    return;
+	    	}
 	    if ("answer".equals(action)) {
 
 	        // まだ回答していない場合のみ処理
@@ -148,6 +211,15 @@ public class QuizServlet extends HttpServlet {
 	        // 正誤判定結果を削除
 	        session.removeAttribute("isCorrect");
 	        session.removeAttribute("selectedAnswer");
+	     // ヒント機能の初期化
+	        
+	        session.removeAttribute("hiddenChoices");
+
+	        session.setAttribute("hide1", false);
+	        session.setAttribute("hide2", false);
+	        session.setAttribute("hide3", false);
+	        session.setAttribute("hide4", false);
+	        
 	        // 問題番号を進める
 	        questionNo++;
 	        quizModel.setQuestionNo(questionNo);

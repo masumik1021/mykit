@@ -37,35 +37,47 @@
 		</div>
 
 		<form action="QuizServlet" method="post">
+	<p>hiddenChoices：
+    ${sessionScope.hiddenChoices}
+</p>
+<p>hiddenChoices：${sessionScope.hiddenChoices}</p>
 
 			<!-- 4択ボタンの配置 -->
 			<div class="choices-grid">
+			<c:if test="${!sessionScope.hide1}">
 				<label class="choice-btn">
 					<input type="radio" name="answer" value="1" required style="margin-right: 10px;"
 					${sessionScope.selectedAnswer == 1 ? 'checked' : ''}
             		${sessionScope.isCorrect != null ? 'disabled' : ''}>
 					${quiz.choice1}
 				</label> 
+				</c:if>
+				<c:if test="${!sessionScope.hide2}">
 				<label class="choice-btn">
 					<input type="radio" name="answer" value="2" style="margin-right: 10px;"
 					${sessionScope.selectedAnswer == 2 ? 'checked' : ''}
             		${sessionScope.isCorrect != null ? 'disabled' : ''}>
 					${quiz.choice2}
 				</label> 
+				</c:if>
+				<c:if test="${!sessionScope.hide3}">
 				<label class="choice-btn">
 					<input type="radio" name="answer" value="3" style="margin-right: 10px;"
 					${sessionScope.selectedAnswer == 3 ? 'checked' : ''}
             		${sessionScope.isCorrect != null ? 'disabled' : ''}>
 					${quiz.choice3}
 				</label> 
+				</c:if>
+				<c:if test="${!sessionScope.hide4}">
 				<label class="choice-btn">
 					<input type="radio" name="answer" value="4" style="margin-right: 10px;"
 					${sessionScope.selectedAnswer == 4 ? 'checked' : ''}
             		${sessionScope.isCorrect != null ? 'disabled' : ''}>
 					${quiz.choice4}
 				</label>
+				</c:if>
 			</div>
-
+	
 			<!-- フッター（回答ボタン） -->
 			<div class="quiz-footer">
 
@@ -82,7 +94,13 @@
              class="cat-icon">
         <span class="cat-speech">${catMessage}</span>
     </div>
-         
+         					<!-- ヒントボタン -->
+			<c:if test="${sessionScope.isCorrect == null }">
+    <button type="submit" name="action"
+            value="hint" class="next-btn" formnovalidate>
+        ヒント
+    </button>
+    </c:if>
          
 						<button type="submit" name="action"
 								value="answer" class="next-btn">
