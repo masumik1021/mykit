@@ -50,67 +50,7 @@
 		</div>
 	</main>
 
-	<audio id="dedenSound"
-		src="${pageContext.request.contextPath}/audio/deden.mp3"
-		preload="auto"></audio>
-
-	<script>
-	document.addEventListener("DOMContentLoaded", function () {
-	    const dedenSound = document.getElementById("dedenSound");
-	    const genreButtons = document.querySelectorAll(".choices-grid .choice-btn");
 	
-	    if (!dedenSound || genreButtons.length === 0) {
-	        return;
-	    }
-	
-	    genreButtons.forEach(function (btn) {
-	        btn.addEventListener("click", function (e) {
-	            const targetUrl = btn.getAttribute("href");
-	            if (!targetUrl) {
-	                return;
-	            }
-	
-	            e.preventDefault();
-	
-	            let navigated = false;
-				let fallbackTimer = null;
-	            
-	            const goNext = function () {
-	                if (!navigated) {
-	                    navigated = true;
-	                    clearTimeout(fallbackTimer);
-	                    window.location.href = targetUrl;
-	                }
-	            };
-	
-	         	// 念のため、前のクリックのタイマーや再生状態があればリセット
-	            dedenSound.pause();
-	            dedenSound.currentTime = 0;
-	
-	         // 2秒後に音声を再生
-	         	const playTimer = setTimeout(function () {
-	            const playPromise = dedenSound.play();
-	
-	         // 音声再生開始から一定時間後に遷移する保険（deden.mp3の長さに合わせて調整）
-	            fallbackTimer = setTimeout(goNext, 1200);
-	
-	            dedenSound.addEventListener("ended", function () {
-	                goNext();
-	            }, { once: true });
-	
-	            if (playPromise && typeof playPromise.catch === "function") {
-	                playPromise.catch(function () {
-	                    goNext();
-	                });
-	            }
-	        }, 500);
-	
-	         // もし2秒待たずに別操作で抜ける場合などに備え必要なら playTimer を管理
-	         void playTimer;
-	    	});
-		});
-	});    
-	</script>
 
 </body>
 </html>

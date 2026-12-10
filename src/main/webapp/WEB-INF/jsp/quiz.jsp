@@ -161,5 +161,53 @@
 
 	</div>
 
+	<%-- 音声ファイル --%>
+	<audio id="dedenSound"
+		src="${pageContext.request.contextPath}/audio/deden.mp3"
+		preload="auto"></audio>
+	<audio id="pinponSound"
+		src="${pageContext.request.contextPath}/audio/pinpon.mp3"
+		preload="auto"></audio>
+	<audio id="bubuSound"
+		src="${pageContext.request.contextPath}/audio/bubu.mp3"
+		preload="auto"></audio>
+
+		<script>
+		document.addEventListener("DOMContentLoaded", function () {
+		    function playAudio(audioEl, delayMs) {
+		
+		    if (!audioEl) {
+		        return;
+		    }
+
+			    setTimeout(function () {
+			        audioEl.currentTime = 0;
+			        const playPromise = audioEl.play();
+			        if (playPromise && typeof playPromise.catch === "function") {
+			            playPromise.catch(function () {
+			                //ブラウザの自動再生制限でブロックされた場合は何もしない
+			        	});
+			    	}
+			    }, delayMs || 0);
+			}
+
+		<c:choose>
+			<%-- 未回答時（ジャンル遷移直後など）のみ鳴らす --%>
+			<c:when test="${sessionScope.isCorrect == null}">
+				playAudio(document.getElementById("dedenSound"),500)
+			</c:when>
+			<%-- 正解時 --%>
+			<c:when test="${sessionScope.isCorrect}">
+				playAudio(document.getElementById("pinponSound"), 100);
+			</c:when>
+			<%-- 不正解時 --%>
+			<c:otherwise>
+				playAudio(document.getElementById("bubuSound"), 100);
+			</c:otherwise>
+		</c:choose>
+		
+	});
+	</script>
+
 </body>
 </html>
