@@ -33,6 +33,8 @@ public class QuizServlet extends HttpServlet {
 		    "あと少しだニャ！",
 		    "最後の問題だニャ！"
 		};
+	//制限時間を設定する
+	private static final long TIME_LIMIT = 30 * 1000;
     /**
      * @see HttpServlet#HttpServlet()
      */
@@ -53,6 +55,11 @@ public class QuizServlet extends HttpServlet {
 	    //セッションスコープに保存
 	    HttpSession session = request.getSession();
 	    session.setAttribute("quizModel", quizModel);
+	 // 1問目の制限時間を30秒に設定
+	    session.setAttribute(
+	        "questionDeadline",
+	        System.currentTimeMillis() + TIME_LIMIT
+	    );
 	    //セッションに保存されている情報を削除
 	    session.removeAttribute("isCorrect");
 	    session.removeAttribute("selectedAnswer");
@@ -167,6 +174,39 @@ public class QuizServlet extends HttpServlet {
 	    	    dispatcher.forward(request, response);
 	    	    return;
 	    	}
+	    if ("timeout".equals(action)) {
+
+	        if (session.getAttribute("isCorrect") == null) {
+
+	            Long deadline =
+	                (Long) session.getAttribute("questionDeadline");
+
+	            if (deadline == null ||
+	                System.currentTimeMillis() < deadline) {
+
+	                response.sendError(
+	                    HttpServletResponse.SC_BAD_REQUEST
+	                );
+	                return;
+	            }
+
+	            // 不正解として記録
+	            quizModel.getCorrectList().add(false);
+
+	            // 回答済みにする
+	            session.setAttribute("isCorrect", false);
+
+	            session.removeAttribute("selectedAnswer");
+	        }
+
+	        request.setAttribute("quiz", quiz);
+
+	        request.getRequestDispatcher(
+	            "/WEB-INF/jsp/quiz.jsp"
+	        ).forward(request, response);
+
+	        return;
+	    }
 	    if ("answer".equals(action)) {
 
 	        // まだ回答していない場合のみ処理
@@ -248,7 +288,10 @@ public class QuizServlet extends HttpServlet {
 	            dispatcher.forward(request, response);
 
 	        } else {
-
+	        	session.setAttribute(
+	        		    "questionDeadline",
+	        		    System.currentTimeMillis() + TIME_LIMIT
+	        		);
 	            // 次の問題を取得
 	            Quiz nextQuiz = quizList.get(questionNo);
 

@@ -30,6 +30,14 @@
 		<div class="quiz-header-info">
 			<span class="quiz-title-badge">クイズ</span>
 			<span class="question-counter">第${quizModel.questionNo + 1}問</span>
+			<!-- 制限時間 -->
+			<c:if test="${sessionScope.isCorrect == null}">
+        <div class="timer-box">
+            残り時間：
+            <span id="timer">30</span> 秒
+        </div>
+        
+    </c:if>
 		</div>
 
 		<!-- 問題文エリア -->
@@ -209,5 +217,74 @@
 	});
 	</script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const timerDisplay = document.getElementById("timer");
+
+    if (!timerDisplay) return;
+
+    let timeLeft = 30;     //制限時間、こことサーブレットの時間変更
+
+    const form = timerDisplay.closest(".quiz-container")
+                             .querySelector("form");
+
+    const timeoutAction = document.createElement("input");
+
+    timeoutAction.type = "hidden";
+    timeoutAction.name = "action";
+    timeoutAction.value = "timeout";
+    timeoutAction.disabled = true;
+
+    form.appendChild(timeoutAction);
+
+    let submitted = false;
+
+    // 1秒ごとに実行
+    const timer = setInterval(function() {
+
+        if (submitted) {
+            clearInterval(timer);
+            return;
+        }
+
+        timeLeft--;
+
+        timerDisplay.textContent = timeLeft;
+
+        // 残り10秒以下になったら赤色
+        if (timeLeft <= 10) {
+            timerDisplay.style.color = "red";
+        }
+
+        // 0秒になったら時間切れ
+        if (timeLeft <= 0) {
+
+            clearInterval(timer);
+
+            submitted = true;
+
+            timeoutAction.disabled = false;
+
+            // Servletに送信
+            form.submit();
+        }
+
+    }, 1000);
+
+    // 通常の回答時もタイマーを停止
+    form.addEventListener("submit", function(event) {
+
+        if (event.submitter &&
+            event.submitter.value === "answer") {
+
+            submitted = true;
+            clearInterval(timer);
+        }
+
+    });
+
+});
+</script>
 </body>
 </html>
