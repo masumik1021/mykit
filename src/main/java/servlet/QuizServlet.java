@@ -42,16 +42,14 @@ public class QuizServlet extends HttpServlet {
 	 */
 	public QuizServlet() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
-
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		//セッションからログインユーザーを確認（未ログインならメイン/ログイン画面へ戻す）
+		//セッションからログインユーザーを確認（未ログインならログイン画面へ戻す）
 		HttpSession session = request.getSession(false);
 		User loginUser = (session != null) ? (User) session.getAttribute("loginUser") : null;
 
@@ -91,10 +89,13 @@ public class QuizServlet extends HttpServlet {
 		// リクエストスコープに保存
 		request.setAttribute("quiz", quiz);
 		request.setAttribute("catMessage", MESSAGES[questionNo]);
+
+		// 新しい問題表示時のみ開始音を鳴らす
+		request.setAttribute("playStartSound", true);
+
 		// フォワード
 		RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp");
 		dispatcher.forward(request, response);
-
 	}
 
 	/**
@@ -132,6 +133,10 @@ public class QuizServlet extends HttpServlet {
 		Quiz quiz = quizList.get(questionNo);
 		//猫のセリフを設定
 		request.setAttribute("catMessage", MESSAGES[questionNo]);
+
+		//ヒント・解答・時間切れなど同一問題内の再描画では開始音を鳴らさない
+		request.setAttribute("playStartSound", false);
+
 		if ("hint".equals(action)) {
 			if (Boolean.TRUE.equals(session.getAttribute("hintUsed"))) {
 				request.setAttribute("quiz", quiz);
@@ -307,6 +312,9 @@ public class QuizServlet extends HttpServlet {
 
 				//猫のセリフを設定
 				request.setAttribute("catMessage", MESSAGES[questionNo]);
+
+				//次の問題へ進んだときのみ開始音を鳴らす
+				request.setAttribute("playStartSound", true);
 
 				// クイズ画面へフォワード
 				RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp");
