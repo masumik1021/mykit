@@ -200,18 +200,18 @@
 			}
 
 		<c:choose>
-			<%-- 未回答時（ジャンル遷移直後など）のみ鳴らす --%>
-			<c:when test="${sessionScope.isCorrect == null}">
+			<%-- 新しい問題表示時のみ deden.mp3 を鳴らす（ヒント押下時は鳴らさない） --%>
+			<c:when test="${sessionScope.isCorrect == null && playStartSound}">
 				playAudio(document.getElementById("dedenSound"),500)
 			</c:when>
-			<%-- 正解時 --%>
-			<c:when test="${sessionScope.isCorrect}">
+			<%-- 回答済みかつ正解時 --%>
+			<c:when test="${sessionScope.isCorrect != null && sessionScope.isCorrect}">
 				playAudio(document.getElementById("pinponSound"), 100);
 			</c:when>
-			<%-- 不正解時 --%>
-			<c:otherwise>
+			<%-- 回答済みかつ不正解時(ヒント押下時は未回答なので鳴らさない) --%>
+			<c:when test="${sessionScope.isCorrect != null && !sessionScope.isCorrect}">
 				playAudio(document.getElementById("bubuSound"), 100);
-			</c:otherwise>
+			</c:when>
 		</c:choose>
 		
 	});
