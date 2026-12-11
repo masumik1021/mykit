@@ -246,6 +246,7 @@ body {
 }
 
 .next-btn {
+	margin-left: 10px;
     background-color: #0284c7;
     color: #ffffff;
     font-size: 1rem;
@@ -351,27 +352,6 @@ body {
 
 
 /* 肉球ヒントボックス */
-.quiz-wrapper {
-	position: relative;
-	display: inline-block;
-	margin-top: 44px;
-}
-
-.hint-box {
-	position: absolute;
-	top: -44px;
-	right: 0;
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 6px 14px;
-	background-color: #fffbeb;
-	border: 2px solid #f59e0b;
-	border-radius: 12px;
-	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-	cursor: pointer;
-	white-space: nowrap;
-}
 
 .hint-paw-img {
 	width: 24px;
@@ -385,3 +365,28 @@ body {
 	color: #78350f;
 }
 
+
+.quiz-footer button[name="action"][value="hint"].next-btn {
+	position: static;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 18px;
+	background-color: #fffbeb;
+	color: #78350f;
+	border: 2px solid #f59e0b;
+	border-radius: 9999px;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+	margin-right: 8px;
+}
+
+.quiz-footer button[name="action"][value="hint"].next-btn:hover {
+	background-color: #fef3c7;
+	transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+	.quiz-footer button[name="action"][value="hint"].next-btn {
+		margin-right: 0;
+	}
+}

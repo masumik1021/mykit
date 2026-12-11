@@ -107,9 +107,15 @@
 			<c:if test="${sessionScope.isCorrect == null }">
     <button type="submit" name="action"
             value="hint" class="next-btn" formnovalidate>
-        ヒント
-    </button>
-    </c:if>
+    <img src="${pageContext.request.contextPath}/images/nikukyu_mike.png" alt="肉球" class="hint-paw-img">
+   	<span>ヒント
+   	</span> 
+   	</button> 
+   	</c:if>
+   	
+    
+    
+    
          
 						<button type="submit" name="action"
 								value="answer" class="next-btn">
