@@ -147,6 +147,16 @@ body {
     transform: translateY(-2px);
 }
 
+/* バージョン表記 */
+.version-info {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.8rem;
+    color: #64748b;
+    text-align: right;
+}
+
 /* レスポンシブ対応（スマホ幅：600px以下） */
 @media (max-width: 600px) {
     .question-box {

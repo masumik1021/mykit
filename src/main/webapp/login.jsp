@@ -44,6 +44,9 @@
             <input type="submit" value="ログイン" class="login-btn">
         </div>
     </form>
+    
+    <%-- バージョン番号 --%>
+    <p class="version-info">Ver. 1.0.0</p>
 </main>
 </body>
 </html>
