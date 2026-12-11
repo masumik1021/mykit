@@ -12,18 +12,6 @@
 </head>
 <body>
 
-<%--<div class="quiz-wrapper">
-<div class="hint-box">
-		<%-- ★ 肉球ボタンに id="hintBtn" とクラス・disabled制御を追加 --%>
-<%--		<button type="button" id="hintBtn" class="hint-btn"
-			<c:if test="${sessionScope.isCorrect != null}">disabled</c:if>>
-			<img src="${pageContext.request.contextPath}/images/nikukyu_mike.png" alt="肉球" class="hint-paw-img">
-			<span class="hint-label">ヒント</span>
-		</button>
-</div> --%>
-
-
-
 	<div class="quiz-container">
 		
 		<!-- 上部ステータス -->
@@ -46,10 +34,6 @@
 		</div>
 
 		<form action="QuizServlet" method="post">
-<%--	<p>hiddenChoices：
-    ${sessionScope.hiddenChoices}
-</p>
-<p>hiddenChoices：${sessionScope.hiddenChoices}</p>--%>
 
 			<!-- 4択ボタンの配置 -->
 			<div class="choices-grid">
@@ -124,18 +108,9 @@
 
 					</c:when>
 
-					
-
 					<%-- 回答済みの場合（新しく動かすコード） --%>
 					<c:otherwise>
 
-						<%-- ★ ここから追加・変更（元のコードはコメントアウトで残しています） --%>
-						<%--
-						<c:set var="feedbackClass" value="feedback-container show" />
-						<c:if test="${!sessionScope.isCorrect}">
-							<c:set var="feedbackClass" value="feedback-container show incorrect" />
-						</c:if>
-						--%>
 						<c:set var="feedbackClass" value="feedback-container show ${sessionScope.isCorrect ? 'correct' : 'incorrect'}" />
 						<c:set var="badgeClass" value="feedback-badge ${sessionScope.isCorrect ? 'correct' : 'incorrect'}" />
 
@@ -157,8 +132,6 @@
 								<p>${quiz.explanation}</p>
 							</div>
 						</div>
-						
-						
 
 						<button type="submit" name="action"
 								value="next" class="next-btn" formnovalidate>
