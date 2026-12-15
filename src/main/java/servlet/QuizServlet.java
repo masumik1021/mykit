@@ -68,6 +68,11 @@ public class QuizServlet extends HttpServlet {
 		//問題セットリスト取得
 		GetQuizLogic getQuizLogic = new GetQuizLogic();
 		List<Quiz> quizList = getQuizLogic.execute(genre);
+		// 問題が取得できない場合はメイン画面へ戻す
+		if (quizList == null || quizList.isEmpty()) {
+		    response.sendRedirect(request.getContextPath() + "/QuizMainServlet");
+		    return;
+		}
 		// クイズモデルの生成
 		QuizModel quizModel = new QuizModel(genre, quizList);
 		// セッションスコープに保存
@@ -82,6 +87,10 @@ public class QuizServlet extends HttpServlet {
 		// ヒント機能の初期化
 		session.setAttribute("hintUsed", false);
 		session.removeAttribute("hiddenChoices");
+		session.setAttribute("hide1", false);
+		session.setAttribute("hide2", false);
+		session.setAttribute("hide3", false);
+		session.setAttribute("hide4", false);
 		// 現在の問題番号を取得
 		int questionNo = quizModel.getQuestionNo();
 		// 該当する問題を取得
@@ -109,7 +118,12 @@ public class QuizServlet extends HttpServlet {
 		String action = request.getParameter("action");
 
 		// セッションスコープから情報を取得
-		HttpSession session = request.getSession();
+		HttpSession session = request.getSession(false);
+		// セッションが存在しない場合はメイン画面へ戻す
+		if (session == null) {
+		    response.sendRedirect(request.getContextPath() + "/QuizMainServlet");
+		    return;
+		}
 		QuizModel quizModel = (QuizModel) session.getAttribute("quizModel");
 		User loginUser = (User) session.getAttribute("loginUser");
 
@@ -138,16 +152,18 @@ public class QuizServlet extends HttpServlet {
 		request.setAttribute("playStartSound", false);
 
 		if ("hint".equals(action)) {
+			//回答済みの場合はヒント使用不可
+			if (session.getAttribute("isCorrect") != null) {
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+				return;
+			}
+			
+			//ヒント使用済みの場合は再使用不可
 			if (Boolean.TRUE.equals(session.getAttribute("hintUsed"))) {
 				request.setAttribute("quiz", quiz);
-				request.setAttribute("catMessage", MESSAGES[questionNo]);
 
 				request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp")
 						.forward(request, response);
-				return;
-			}
-			if (session.getAttribute("isCorrect") != null) {
-				response.sendError(HttpServletResponse.SC_BAD_REQUEST);
 				return;
 			}
 
@@ -178,16 +194,9 @@ public class QuizServlet extends HttpServlet {
 			session.setAttribute("hide4", hiddenChoices.contains(4));
 			// ヒントを使用済みにする
 			session.setAttribute("hintUsed", Boolean.TRUE);
-			//確認用
-			System.out.println("ヒント処理後：" + session.getAttribute("hintUsed"));
-			System.out.println("非表示選択肢：" + hiddenChoices);
-			System.out.println("hide1：" + session.getAttribute("hide1"));
-			System.out.println("hide2：" + session.getAttribute("hide2"));
-			System.out.println("hide3：" + session.getAttribute("hide3"));
-			System.out.println("hide4：" + session.getAttribute("hide4"));
-
+			
+			//リクエストスコープにquizを保存
 			request.setAttribute("quiz", quiz);
-			request.setAttribute("catMessage", MESSAGES[questionNo]);
 
 			RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp");
 
@@ -230,7 +239,20 @@ public class QuizServlet extends HttpServlet {
 			if (session.getAttribute("isCorrect") == null) {
 
 				// 回答番号を受け取り
-				int answer = Integer.parseInt(request.getParameter("answer"));
+				int answer;
+
+				try {
+				    answer = Integer.parseInt(request.getParameter("answer"));
+				} catch (NumberFormatException e) {
+				    response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+				    return;
+				}
+
+				// 回答番号の範囲チェック
+				if (answer < 1 || answer > 4) {
+				    response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+				    return;
+				}
 				// 選択した回答番号を保持（追加）
 				session.setAttribute("selectedAnswer", answer);
 
