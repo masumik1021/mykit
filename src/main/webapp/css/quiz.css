@@ -229,17 +229,6 @@ body {
     border-top: 1px solid #e2e8f0;
 }
 
-.last-score {
-    font-size: 0.85rem;
-    color: #475569;
-    background-color: #f8fafc;
-    border: 2px solid #cbd5e1;
-    padding: 8px 14px;
-    border-radius: 50px;
-    font-weight: bold;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
-}
-
 .score-num {
     color: #0284c7;
     font-size: 1rem;
@@ -278,10 +267,6 @@ body {
         flex-direction: column-reverse;
         gap: 14px;
         align-items: stretch;
-    }
-    
-    .last-score {
-        text-align: center;
     }
     
     .next-btn {
@@ -352,13 +337,6 @@ body {
 	height: 24px;
 	object-fit: contain;
 }
-
-.hint-label {
-	font-size: 0.95rem;
-	font-weight: bold;
-	color: #78350f;
-}
-
 
 .quiz-footer button[name="action"][value="hint"].next-btn {
 	position: static;

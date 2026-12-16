@@ -22,7 +22,6 @@ public class Logout extends HttpServlet {
      */
     public Logout() {
         super();
-        // TODO Auto-generated constructor stub
     }
 
 	/**
@@ -30,8 +29,10 @@ public class Logout extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		//セッションスコープを破棄
-		HttpSession session = request.getSession();
-		session.invalidate();
+		HttpSession session = request.getSession(false);
+		if (session != null) {
+		    session.invalidate();
+		}
 		
 		//ログアウト画面にフォワード
 		RequestDispatcher dispatcher = request.getRequestDispatcher("/login.jsp");

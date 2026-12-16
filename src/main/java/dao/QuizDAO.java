@@ -13,7 +13,6 @@ import model.Quiz;
 public class QuizDAO {
 
 	private final String JDBC_URL = "jdbc:mysql://192.168.1.29:3306/keg_db";
-//	private final String JDBC_URL = "jdbc:mysql://localhost:3306/keg_db";
 	private final String DB_USER = "keg_user";
 	private final String DB_PASS = "keg_pass";
 
@@ -30,9 +29,6 @@ public class QuizDAO {
 		try (Connection conn = DriverManager.getConnection(
 				JDBC_URL, DB_USER, DB_PASS)) {
 
-//			String sql = "SELECT * FROM QUIZZES "
-//					+ "WHERE GENRE = ? "
-//					+ "ORDER BY QUIZ_ID";
 			String sql = "SELECT q.*, g.GENRE_NAME AS GENRE "
 			        + "FROM QUIZZES q "
 			        + "INNER JOIN GENRES g "
@@ -81,7 +77,6 @@ public class QuizDAO {
 	    try (Connection conn = DriverManager.getConnection(
 	            JDBC_URL, DB_USER, DB_PASS)) {
 
-//	        String sql = "SELECT DISTINCT GENRE FROM QUIZZES ORDER BY GENRE";
 	    	String sql = "SELECT GENRE_NAME AS GENRE "
 	    	        + "FROM GENRES "
 	    	        + "ORDER BY GENRE_NAME";

@@ -24,7 +24,6 @@ public class LoginServlet extends HttpServlet {
      */
     public LoginServlet() {
         super();
-        // TODO Auto-generated constructor stub
     }
 
 	/**
@@ -39,7 +38,6 @@ public class LoginServlet extends HttpServlet {
 		//ログイン処理
 		LoginLogic loginLogic = new LoginLogic();
 		User loginUser = loginLogic.execute(name,pass);
-		System.out.println(loginUser);
 		//ログイン成功時の処理
 		if(loginUser != null) {
 

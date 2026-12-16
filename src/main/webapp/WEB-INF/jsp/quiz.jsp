@@ -126,6 +126,13 @@
 							</div>
 
 							<div class="feedback-text">
+								<%-- 不正解時に正しい選択肢を表示 --%>
+    							<c:if test="${not sessionScope.isCorrect}">
+        							<p class="incorrect-answer-text">
+            						正解は「<c:out value="${quiz.correctAnswerText}" />」です！
+        							</p>
+    							</c:if>
+								
 								<p><c:out value="${quiz.explanation}" /></p>
 							</div>
 						</div>

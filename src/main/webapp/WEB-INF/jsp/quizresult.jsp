@@ -102,7 +102,7 @@ a.next-btn {
 
 		<p class="result-thanks" style="font-size: 1.3rem; color: #1e3a9a">
 			<c:if test="${not empty loginUser}">
-		${loginUser.name}さん、
+		<c:out value="${loginUser.name}" />さん、
 		</c:if>
 			お疲れさまでした！
 		</p>
@@ -156,16 +156,16 @@ a.next-btn {
 		<ul class="result-list">
 			<c:forEach var="quiz" items="${quizModel.quizList }"
 				varStatus="status">
-				<li class="result-item"><span>第${status.count}問:${quiz.question}</span>
+				<li class="result-item"><span>第${status.count}問:<c:out value="${quiz.question}" /></span>
 
-					<%--正誤判定のプロパティ名（いったん仮値） --%> <c:choose>
+					<c:choose>
 						<c:when test="${quizModel.correctList[status.index]}">
 							<span class="badge-correct">〇 正解</span>
 						</c:when>
 						<c:otherwise>
 							<span class="badge-wrong">× 不正解</span>
 						</c:otherwise>
-					</c:choose> <%-- <span>正誤表示（未実装）</span>--%></li>
+					</c:choose></li>
 			</c:forEach>
 		</ul>
 

@@ -26,9 +26,7 @@ public class QuizMainServlet extends HttpServlet {
         //ログインしていなければ
         if (loginUser == null) {
             // ログイン画面へ戻す
-            RequestDispatcher dispatcher =
-                    request.getRequestDispatcher("/WEB-INF/jsp/login.jsp");
-            dispatcher.forward(request, response);
+        	response.sendRedirect(request.getContextPath() + "/login.jsp");
             return;
         }
         // ジャンル一覧を取得

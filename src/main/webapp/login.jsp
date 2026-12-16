@@ -46,7 +46,7 @@
     </form>
     
     <%-- バージョン番号 --%>
-    <p class="version-info">Ver. 1.0.0</p>
+    <p class="version-info">Ver. 2.0.0</p>
 </main>
 </body>
 </html>
