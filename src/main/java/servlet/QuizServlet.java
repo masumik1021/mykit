@@ -302,7 +302,6 @@ public class QuizServlet extends HttpServlet {
 			session.removeAttribute("selectedAnswer");
 			// ヒント機能の初期化
 
-			session.setAttribute("hintUsed", false);
 			session.removeAttribute("hiddenChoices");
 
 			session.setAttribute("hide1", false);
