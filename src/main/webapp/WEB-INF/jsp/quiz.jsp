@@ -19,10 +19,10 @@
 			<span class="quiz-title-badge">クイズ</span>
 			<span class="question-counter">第${quizModel.questionNo + 1}問</span>
 			<!-- 制限時間 -->
-			<c:if test="${sessionScope.isCorrect == null}">
+	<c:if test="${sessionScope.isCorrect == null}">
         <div class="timer-box">
             残り時間：
-            <span id="timer">30</span> 秒
+            <span id="timer" data-remaining-ms="${remainingMs}"></span>秒
         </div>
         
     </c:if>
@@ -203,7 +203,20 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (!timerDisplay) return;
 
-    let timeLeft = 30;     //制限時間、こことサーブレットの時間変更
+ 	// Servletから渡された残り時間を取得
+    const remainingMs = Number(timerDisplay.dataset.remainingMs);
+
+    // カウントダウンの終了時刻を計算
+    const endTime = performance.now() + remainingMs;
+    let timeLeft = Math.max(0, Math.ceil(remainingMs / 1000));
+
+ // 残り時間と文字色を更新
+    function updateTimerDisplay() {
+        timerDisplay.textContent = timeLeft;
+        timerDisplay.style.color = timeLeft <= 10 ? "red" : "";
+    }
+
+    updateTimerDisplay();
 
     const form = timerDisplay.closest(".quiz-container")
                              .querySelector("form");
@@ -227,14 +240,11 @@ document.addEventListener("DOMContentLoaded", function() {
             return;
         }
 
-        timeLeft--;
-
-        timerDisplay.textContent = timeLeft;
-
+        timeLeft = Math.max(0,
+        	Math.ceil((endTime - performance.now()) / 1000));
+        
         // 残り10秒以下になったら赤色
-        if (timeLeft <= 10) {
-            timerDisplay.style.color = "red";
-        }
+        updateTimerDisplay();
 
         // 0秒になったら時間切れ
         if (timeLeft <= 0) {
@@ -251,11 +261,12 @@ document.addEventListener("DOMContentLoaded", function() {
 
     }, 1000);
 
-    // 通常の回答時もタイマーを停止
+    // 回答・ヒント使用時はタイマーを停止
     form.addEventListener("submit", function(event) {
 
         if (event.submitter &&
-            event.submitter.value === "answer") {
+            (event.submitter.value === "answer" ||
+            event.submitter.value === "hint")) {
 
             submitted = true;
             clearInterval(timer);
