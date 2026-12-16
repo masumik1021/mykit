@@ -145,7 +145,7 @@ body {
 }
 
 /* ==========================================
-   正解時のみ表示される「まとめられた正解・解説欄」
+   正誤判定・解説表示エリア
    ========================================== */
 .feedback-container {
     display: none; /* 普段は非表示 */
@@ -161,7 +161,7 @@ body {
 
 .feedback-container.show {
     display: block;
-    animation: popUp 0.3s ease-out forwards; /* 正解したときにふわっと浮き出る */
+    animation: popUp 0.3s ease-out forwards; /* 解説表示時にふわっと浮き出る */
 }
 
 .feedback-header {
@@ -218,7 +218,7 @@ body {
 
 
 /* ==========================================
-   最下部（左：前回スコア ＆ 右：次へボタン）
+   最下部（猫・操作ボタン・解説表示）
    ========================================== */
 .quiz-footer {
     display: flex;
@@ -266,13 +266,6 @@ body {
     transform: translateY(-2px);
 }
 
-.cat-icon {
-    height: 90px;      /* ボタンの高さに合わせて調整（大きすぎるときはここを小さくします） */
-    max-height: 95px;
-    width: auto;       /* 縦横比を維持 */
-    object-fit: contain;
-    vertical-align: middle;
-}
 /* ==========================================
    レスポンシブ対応（スマホ幅：600px以下）
    ========================================== */
@@ -309,6 +302,7 @@ body {
     max-height: 85px;
     width: auto;
     object-fit: contain;
+	vertical-align: middle;
 }
 
 /* 明るい茶色のねこちゃん「考え中」吹き出し */
@@ -380,9 +374,14 @@ body {
 	margin-right: 8px;
 }
 
-.quiz-footer button[name="action"][value="hint"].next-btn:hover {
-	background-color: #fef3c7;
-	transform: translateY(-2px);
+/* ヒント使用済みボタン */
+.quiz-footer button[name="action"][value="hint"].next-btn:disabled {
+background-color: #e2e8f0;
+color: #64748b;
+border-color: #cbd5e1;
+cursor: not-allowed;
+box-shadow: none;
+transform: none;
 }
 
 @media (max-width: 600px) {

@@ -30,7 +30,7 @@
 
 		<!-- 問題文エリア -->
 		<div class="question-box">
-			<p class="question-text">${quiz.question}</p>
+			<p class="question-text"><c:out value="${quiz.question}" /></p>
 		</div>
 
 		<form action="QuizServlet" method="post">
@@ -42,31 +42,31 @@
 					<input type="radio" name="answer" value="1" required style="margin-right: 10px;"
 					${sessionScope.selectedAnswer == 1 ? 'checked' : ''}
             		${sessionScope.isCorrect != null ? 'disabled' : ''}>
-					${quiz.choice1}
+					<c:out value="${quiz.choice1}" />
 				</label> 
 				</c:if>
 				<c:if test="${!sessionScope.hide2}">
 				<label class="choice-btn">
-					<input type="radio" name="answer" value="2" style="margin-right: 10px;"
+					<input type="radio" name="answer" value="2" required style="margin-right: 10px;"
 					${sessionScope.selectedAnswer == 2 ? 'checked' : ''}
             		${sessionScope.isCorrect != null ? 'disabled' : ''}>
-					${quiz.choice2}
+					<c:out value="${quiz.choice2}" />
 				</label> 
 				</c:if>
 				<c:if test="${!sessionScope.hide3}">
 				<label class="choice-btn">
-					<input type="radio" name="answer" value="3" style="margin-right: 10px;"
+					<input type="radio" name="answer" value="3" required style="margin-right: 10px;"
 					${sessionScope.selectedAnswer == 3 ? 'checked' : ''}
             		${sessionScope.isCorrect != null ? 'disabled' : ''}>
-					${quiz.choice3}
+					<c:out value="${quiz.choice3}" />
 				</label> 
 				</c:if>
 				<c:if test="${!sessionScope.hide4}">
 				<label class="choice-btn">
-					<input type="radio" name="answer" value="4" style="margin-right: 10px;"
+					<input type="radio" name="answer" value="4" required style="margin-right: 10px;"
 					${sessionScope.selectedAnswer == 4 ? 'checked' : ''}
             		${sessionScope.isCorrect != null ? 'disabled' : ''}>
-					${quiz.choice4}
+					<c:out value="${quiz.choice4}" />
 				</label>
 				</c:if>
 			</div>
@@ -80,7 +80,7 @@
 					
 					<c:when test="${sessionScope.isCorrect == null}">
 					
-					<%-- 余白用タグを削除し、猫と吹き出しだけにする --%>
+					<%-- 猫と吹き出しの表示 --%>
     <div class="cat-area">
         <img src="${pageContext.request.contextPath}/images/cat3_1_question.png" 
              alt="猫のイラスト" 
@@ -88,14 +88,13 @@
         <span class="cat-speech">${catMessage}</span>
     </div>
          					<!-- ヒントボタン -->
-			<c:if test="${sessionScope.isCorrect == null }">
     <button type="submit" name="action"
-            value="hint" class="next-btn" formnovalidate>
+            value="hint" class="next-btn" formnovalidate
+    		${sessionScope.hintUsed ? 'disabled' : '' }>
     <img src="${pageContext.request.contextPath}/images/nikukyu_mike.png" alt="肉球" class="hint-paw-img">
-   	<span>ヒント
+   	<span>${sessionScope.hintUsed ? 'ヒント使用済み' : 'ヒント'}
    	</span> 
    	</button> 
-   	</c:if>
    	
     
     
@@ -108,7 +107,7 @@
 
 					</c:when>
 
-					<%-- 回答済みの場合（新しく動かすコード） --%>
+					<%-- 回答済みの場合 --%>
 					<c:otherwise>
 
 						<c:set var="feedbackClass" value="feedback-container show ${sessionScope.isCorrect ? 'correct' : 'incorrect'}" />
@@ -118,18 +117,16 @@
 							<div class="feedback-header">
 								<c:choose>
 									<c:when test="${sessionScope.isCorrect}">
-										<%-- <span class="feedback-badge">正解！</span> --%>
 										<span class="${badgeClass}">正解！</span>
 									</c:when>
 									<c:otherwise>
-										<%-- <span class="feedback-badge incorrect">残念、不正解です……</span> --%>
 										<span class="${badgeClass}">残念、不正解です……</span>
 									</c:otherwise>
 								</c:choose>
 							</div>
 
 							<div class="feedback-text">
-								<p>${quiz.explanation}</p>
+								<p><c:out value="${quiz.explanation}" /></p>
 							</div>
 						</div>
 
