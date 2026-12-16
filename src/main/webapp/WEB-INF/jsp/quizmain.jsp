@@ -29,7 +29,13 @@
 				alt="×の札を持つ猫のイラスト" class="cat-illust">
 		</div>
 
-		<p class="genre-guide">6つのジャンルから好きなクイズを選んで挑戦しよう！クイズは5問あるよ☆</p>
+		<div class="genre-guide">
+			<h2>遊び方</h2>
+    		<p>6つのジャンルから好きなジャンルを選んで、全5問の4択クイズに挑戦しよう！</p>
+    		<p><strong>⏱ 制限時間：</strong>1問につき30秒</p>
+    		<p><strong>💡 ヒント：</strong>迷ったときはヒントを使って4択を2択に絞れるよ！</p>
+    		<p class="hint-note">※ 全5問を通して1回だけ使用できます。</p>
+		</div>
 
 		<div class="choices-grid">
 			<c:forEach var="genre" items="${genreList}">
