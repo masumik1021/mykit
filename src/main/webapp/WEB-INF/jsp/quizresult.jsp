@@ -7,87 +7,10 @@
 <meta charset="UTF-8">
 <title>クイズ結果</title>
 
-
 <link rel="stylesheet"
 	href="${pageContext.request.contextPath}/css/quiz.css">
-
-
-<style>
-.result-thanks {
-	text-align: center;
-	font-size: 1.05rem;
-	font-weight: bold;
-	color: #475569;
-	margin-bottom: 12px;
-}
-
-.result-score-box {
-	flex-direction: column;
-	gap: 8px;
-	text-align: center;
-}
-
-.result-score-main .score-num {
-	font-size: 2.2rem;
-	margin: 0 4px;
-}
-
-.result-list {
-	list-style: none;
-	margin: 20px 0 24px;
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-}
-
-.result-item {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 12px 18px;
-	background-color: #f8fafc;
-	border: 2px solid #e2e8f0;
-	border-radius: 12px;
-	font-weight: bold;
-	color: #334155;
-}
-
-.badge-correct {
-	background-color: #d1fae5;
-	color: #065f46;
-	border: 1px solid #34d399;
-	padding: 4px 14px;
-	border-radius: 50px;
-	font-size: 0.9rem;
-	white-space: nowrap;
-	flex-shrink: 0;
-}
-
-.badge-wrong {
-	background-color: #fee2e2;
-	color: #991b1b;
-	border: 1px solid #f87171;
-	padding: 4px 14px;
-	border-radius: 50px;
-	font-size: 0.9rem;
-	white-space: nowrap;
-	flex-shrink: 0;
-}
-
-.result-footer {
-	text-align: center;
-	margin-top: 24px;
-}
-
-a.next-btn {
-	display: inline-block;
-	text-decoration: none;
-}
-
-.result-score-box img {
-	mix-blend-mode: multiply;
-}
-</style>
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/quizresult.css">
 </head>
 <body>
 

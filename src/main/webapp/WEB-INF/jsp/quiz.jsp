@@ -30,9 +30,7 @@
 
 		<!-- 問題文エリア -->
 		<div class="question-box">
-			<p class="question-text">
-				<c:out value="${quiz.question}" />
-			</p>
+			<p class="question-text"><c:out value="${quiz.question}" /></p>
 		</div>
 
 		<form action="QuizServlet" method="post">
@@ -89,7 +87,7 @@
 								alt="猫のイラスト" class="cat-icon"> <span class="cat-speech">${catMessage}</span>
 						</div>
 						<!-- ヒントボタン -->
-						<button type="submit" name="action" value="hint" class="next-btn"formnovalidate
+						<button type="submit" name="action" value="hint" class="next-btn" formnovalidate
     		${sessionScope.hintUsed ? 'disabled' : '' }>
 							<img
 								src="${pageContext.request.contextPath}/images/nikukyu_mike.png"
