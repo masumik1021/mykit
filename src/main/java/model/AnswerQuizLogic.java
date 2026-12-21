@@ -2,13 +2,13 @@ package model;
 
 public class AnswerQuizLogic {
 
-    public boolean execute(int answer, Quiz quiz, QuizModel quizModel) {
+	public boolean execute(int answer, Quiz quiz, QuizModel quizModel) {
 
-        if (answer == quiz.getAnswer()) {
-            quizModel.setScore(quizModel.getScore() + 1);
-            return true;
-        }
+		if (answer == quiz.getAnswer()) {
+			quizModel.setScore(quizModel.getScore() + 1);
+			return true;
+		}
 
-        return false;
-    }
+		return false;
+	}
 }

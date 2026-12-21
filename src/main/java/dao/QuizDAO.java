@@ -30,12 +30,12 @@ public class QuizDAO {
 				JDBC_URL, DB_USER, DB_PASS)) {
 
 			String sql = "SELECT q.*, g.GENRE_NAME AS GENRE "
-			        + "FROM QUIZZES q "
-			        + "INNER JOIN GENRES g "
-			        + "ON q.GENRE_ID = g.GENRE_ID "
-			        + "WHERE g.GENRE_NAME = ? "
-			        + "ORDER BY q.QUIZ_ID";
-			
+					+ "FROM QUIZZES q "
+					+ "INNER JOIN GENRES g "
+					+ "ON q.GENRE_ID = g.GENRE_ID "
+					+ "WHERE g.GENRE_NAME = ? "
+					+ "ORDER BY q.QUIZ_ID";
+
 			PreparedStatement pStmt = conn.prepareStatement(sql);
 			pStmt.setString(1, genre);
 
@@ -62,37 +62,38 @@ public class QuizDAO {
 
 		return quizList;
 	}
+
 	// 全ジャンルを取得
 	public List<String> findAllGenres() {
 
-	    List<String> genreList = new ArrayList<>();
+		List<String> genreList = new ArrayList<>();
 
-	    // JDBCドライバを読み込む
-	    try {
-	        Class.forName("com.mysql.cj.jdbc.Driver");
-	    } catch (ClassNotFoundException e) {
-	        throw new IllegalStateException("JDBCドライバを読み込めませんでした");
-	    }
+		// JDBCドライバを読み込む
+		try {
+			Class.forName("com.mysql.cj.jdbc.Driver");
+		} catch (ClassNotFoundException e) {
+			throw new IllegalStateException("JDBCドライバを読み込めませんでした");
+		}
 
-	    try (Connection conn = DriverManager.getConnection(
-	            JDBC_URL, DB_USER, DB_PASS)) {
+		try (Connection conn = DriverManager.getConnection(
+				JDBC_URL, DB_USER, DB_PASS)) {
 
-	    	String sql = "SELECT GENRE_NAME AS GENRE "
-	    	        + "FROM GENRES "
-	    	        + "ORDER BY GENRE_NAME";
-	    	
-	        PreparedStatement pStmt = conn.prepareStatement(sql);
-	        ResultSet rs = pStmt.executeQuery();
+			String sql = "SELECT GENRE_NAME AS GENRE "
+					+ "FROM GENRES "
+					+ "ORDER BY GENRE_NAME";
 
-	        while (rs.next()) {
-	            genreList.add(rs.getString("GENRE"));
-	        }
+			PreparedStatement pStmt = conn.prepareStatement(sql);
+			ResultSet rs = pStmt.executeQuery();
 
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	        return null;
-	    }
+			while (rs.next()) {
+				genreList.add(rs.getString("GENRE"));
+			}
 
-	    return genreList;
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return null;
+		}
+
+		return genreList;
 	}
 }

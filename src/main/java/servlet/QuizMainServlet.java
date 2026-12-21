@@ -17,32 +17,30 @@ import model.User;
 @WebServlet("/QuizMainServlet")
 public class QuizMainServlet extends HttpServlet {
 
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
 
-        HttpSession session = request.getSession();
-        User loginUser = (User) session.getAttribute("loginUser");
-        
-        //ログインしていなければ
-        if (loginUser == null) {
-            // ログイン画面へ戻す
-        	response.sendRedirect(request.getContextPath() + "/login.jsp");
-            return;
-        }
-        // ジャンル一覧を取得
-        GetGenreLogic getGenreLogic = new GetGenreLogic();
-        List<String> genreList = getGenreLogic.execute();
-        // リクエストスコープに保存
-        request.setAttribute("genreList", genreList);
-        
-        // クイズモデルの削除
-        session.removeAttribute("quizModel");
+		HttpSession session = request.getSession();
+		User loginUser = (User) session.getAttribute("loginUser");
 
-       
-        //フォワード
-        RequestDispatcher dispatcher =
-                request.getRequestDispatcher("/WEB-INF/jsp/quizmain.jsp");
+		//ログインしていなければ
+		if (loginUser == null) {
+			// ログイン画面へ戻す
+			response.sendRedirect(request.getContextPath() + "/login.jsp");
+			return;
+		}
+		// ジャンル一覧を取得
+		GetGenreLogic getGenreLogic = new GetGenreLogic();
+		List<String> genreList = getGenreLogic.execute();
+		// リクエストスコープに保存
+		request.setAttribute("genreList", genreList);
 
-        dispatcher.forward(request, response);
-    }
+		// クイズモデルの削除
+		session.removeAttribute("quizModel");
+
+		//フォワード
+		RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/quizmain.jsp");
+
+		dispatcher.forward(request, response);
+	}
 }

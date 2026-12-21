@@ -70,8 +70,8 @@ public class QuizServlet extends HttpServlet {
 		List<Quiz> quizList = getQuizLogic.execute(genre);
 		// 問題が取得できない場合はメイン画面へ戻す
 		if (quizList == null || quizList.isEmpty()) {
-		    response.sendRedirect(request.getContextPath() + "/QuizMainServlet");
-		    return;
+			response.sendRedirect(request.getContextPath() + "/QuizMainServlet");
+			return;
 		}
 		// クイズモデルの生成
 		QuizModel quizModel = new QuizModel(genre, quizList);
@@ -123,8 +123,8 @@ public class QuizServlet extends HttpServlet {
 		HttpSession session = request.getSession(false);
 		// セッションが存在しない場合はメイン画面へ戻す
 		if (session == null) {
-		    response.sendRedirect(request.getContextPath() + "/QuizMainServlet");
-		    return;
+			response.sendRedirect(request.getContextPath() + "/QuizMainServlet");
+			return;
 		}
 		QuizModel quizModel = (QuizModel) session.getAttribute("quizModel");
 		User loginUser = (User) session.getAttribute("loginUser");
@@ -155,34 +155,34 @@ public class QuizServlet extends HttpServlet {
 
 		// 未回答時の制限時間チェック
 		if (session.getAttribute("isCorrect") == null &&
-		        ("answer".equals(action) ||
-		         "hint".equals(action) ||
-		         "timeout".equals(action))) {
+				("answer".equals(action) ||
+						"hint".equals(action) ||
+						"timeout".equals(action))) {
 
-		    Long deadline = (Long) session.getAttribute("questionDeadline");
+			Long deadline = (Long) session.getAttribute("questionDeadline");
 
-		    if (deadline == null) {
-		        response.sendError(HttpServletResponse.SC_BAD_REQUEST);
-		        return;
-		    }
+			if (deadline == null) {
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+				return;
+			}
 
-		    // 制限時間を経過している場合は不正解とする
-		    if (System.currentTimeMillis() >= deadline) {
-		        quizModel.getCorrectList().add(false);
-		        session.setAttribute("isCorrect", false);
-		        session.removeAttribute("selectedAnswer");
+			// 制限時間を経過している場合は不正解とする
+			if (System.currentTimeMillis() >= deadline) {
+				quizModel.getCorrectList().add(false);
+				session.setAttribute("isCorrect", false);
+				session.removeAttribute("selectedAnswer");
 
-		        request.setAttribute("quiz", quiz);
-		        request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp")
-		                .forward(request, response);
-		        return;
-		    }
+				request.setAttribute("quiz", quiz);
+				request.getRequestDispatcher("/WEB-INF/jsp/quiz.jsp")
+						.forward(request, response);
+				return;
+			}
 
-		    // 制限時間内の時間切れ通知は拒否する
-		    if ("timeout".equals(action)) {
-		        response.sendError(HttpServletResponse.SC_BAD_REQUEST);
-		        return;
-		    }
+			// 制限時間内の時間切れ通知は拒否する
+			if ("timeout".equals(action)) {
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+				return;
+			}
 		}
 		// 残り時間をリクエストスコープに保存
 		setRemainingTime(request, session);
@@ -193,7 +193,7 @@ public class QuizServlet extends HttpServlet {
 				response.sendError(HttpServletResponse.SC_BAD_REQUEST);
 				return;
 			}
-			
+
 			//ヒント使用済みの場合は再使用不可
 			if (Boolean.TRUE.equals(session.getAttribute("hintUsed"))) {
 				request.setAttribute("quiz", quiz);
@@ -230,7 +230,7 @@ public class QuizServlet extends HttpServlet {
 			session.setAttribute("hide4", hiddenChoices.contains(4));
 			// ヒントを使用済みにする
 			session.setAttribute("hintUsed", Boolean.TRUE);
-			
+
 			//リクエストスコープにquizを保存
 			request.setAttribute("quiz", quiz);
 
@@ -255,16 +255,16 @@ public class QuizServlet extends HttpServlet {
 				int answer;
 
 				try {
-				    answer = Integer.parseInt(request.getParameter("answer"));
+					answer = Integer.parseInt(request.getParameter("answer"));
 				} catch (NumberFormatException e) {
-				    response.sendError(HttpServletResponse.SC_BAD_REQUEST);
-				    return;
+					response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+					return;
 				}
 
 				// 回答番号の範囲チェック
 				if (answer < 1 || answer > 4) {
-				    response.sendError(HttpServletResponse.SC_BAD_REQUEST);
-				    return;
+					response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+					return;
 				}
 				// 選択した回答番号を保持（追加）
 				session.setAttribute("selectedAnswer", answer);
@@ -340,7 +340,7 @@ public class QuizServlet extends HttpServlet {
 						"questionDeadline",
 						System.currentTimeMillis() + TIME_LIMIT);
 				// 残り時間をリクエストスコープに保存
-			    setRemainingTime(request, session);
+				setRemainingTime(request, session);
 				// 次の問題を取得
 				Quiz nextQuiz = quizList.get(questionNo);
 
@@ -362,16 +362,17 @@ public class QuizServlet extends HttpServlet {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST);
 		}
 	}
+
 	// 残り時間を計算してリクエストスコープに保存
 	private void setRemainingTime(HttpServletRequest request,
-	        HttpSession session) {
+			HttpSession session) {
 
-	    Long deadline = (Long) session.getAttribute("questionDeadline");
+		Long deadline = (Long) session.getAttribute("questionDeadline");
 
-	    long remainingMs = (deadline != null)
-	            ? Math.max(0L, deadline - System.currentTimeMillis())
-	            : 0L;
+		long remainingMs = (deadline != null)
+				? Math.max(0L, deadline - System.currentTimeMillis())
+				: 0L;
 
-	    request.setAttribute("remainingMs", remainingMs);
+		request.setAttribute("remainingMs", remainingMs);
 	}
 }

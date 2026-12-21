@@ -4,10 +4,10 @@
 	--quiz-max-width: 700px;
 	--quiz-radius: 16px;
 	--choice-min-height: 70px;
-	
+
 	/* 全体の背景：目に優しいパステルイエロー */
 	--bg-main: #FEFCE8;
-	
+
 	/* 6色ボタン・ブロックの色味（画像イメージに合わせたパステルカラー） */
 	--color-red: #FF9999;
 	--color-pink: #FBCFE8;
@@ -90,30 +90,30 @@ body {
 
 /* 遊び方の説明エリア */
 .genre-guide {
-    font-size: 0.9rem;
-    color: #334155;
-    line-height: 1.6;
-    margin-bottom: 18px;
-    padding: 12px 16px;
-    background-color: #fffbeb;
-    border: 1px solid #fde68a;
-    border-radius: var(--quiz-radius);
+	font-size: 0.9rem;
+	color: #334155;
+	line-height: 1.6;
+	margin-bottom: 18px;
+	padding: 12px 16px;
+	background-color: #fffbeb;
+	border: 1px solid #fde68a;
+	border-radius: var(--quiz-radius);
 }
 
 .genre-guide h2 {
-    font-size: 1rem;
-    color: #854d0e;
-    margin-bottom: 6px;
+	font-size: 1rem;
+	color: #854d0e;
+	margin-bottom: 6px;
 }
 
 .genre-guide p {
-    margin-bottom: 4px;
+	margin-bottom: 4px;
 }
 
 .genre-guide .hint-note {
-    font-size: 0.85rem;
-    color: #64748b;
-    margin-bottom: 0;
+	font-size: 0.85rem;
+	color: #64748b;
+	margin-bottom: 0;
 }
 
 /* ジャンルリンクのグリッド配置 */
@@ -230,18 +230,21 @@ body {
 /* ==========================================
    レスポンシブ対応（スマホ幅：600px以下）
    ========================================== */
-@media ( max-width : 600px) {
+@media (max-width : 600px) {
 	.choices-grid {
 		grid-template-columns: 1fr;
 	}
+
 	.quiz-footer {
 		flex-direction: column-reverse;
 		gap: 14px;
 		align-items: stretch;
 	}
+
 	.last-score {
 		text-align: center;
 	}
+
 	.next-btn {
 		width: 100%;
 	}

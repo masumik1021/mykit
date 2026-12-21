@@ -1,219 +1,227 @@
 :root {
-    --quiz-max-width: 700px;
-    --quiz-radius: 16px;
-    --choice-min-height: 70px;
+	--quiz-max-width: 700px;
+	--quiz-radius: 16px;
+	--choice-min-height: 70px;
 
-    /* 全体の背景：目に優しいパステルイエロー */
-    --bg-main: #fefce8;
+	/* 全体の背景：目に優しいパステルイエロー */
+	--bg-main: #fefce8;
 
-    /* 4色ボタン・ブロックの色味（画像イメージに合わせたパステルカラー） */
-    --color-pink: #fbcfe8;   
-    --color-yellow: #fde047; 
-    --color-green: #bbf7d0;  
-    --color-blue: #bae6fd;
+	/* 4色ボタン・ブロックの色味（画像イメージに合わせたパステルカラー） */
+	--color-pink: #fbcfe8;
+	--color-yellow: #fde047;
+	--color-green: #bbf7d0;
+	--color-blue: #bae6fd;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
 }
 
 body {
-    font-family: "Meiryo", sans-serif;
-    background-color: var(--bg-main);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 16px;
+	font-family: "Meiryo", sans-serif;
+	background-color: var(--bg-main);
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 16px;
 }
 
 .quiz-container {
-    width: 100%;
-    max-width: var(--quiz-max-width);
-    background-color: #ffffff;
-    border-radius: var(--quiz-radius);
-    padding: 24px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	width: 100%;
+	max-width: var(--quiz-max-width);
+	background-color: #ffffff;
+	border-radius: var(--quiz-radius);
+	padding: 24px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 /* 上部ステータス */
 .quiz-header-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-    padding: 0 4px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 16px;
+	padding: 0 4px;
 }
 
 .quiz-title-badge {
-    font-size: 0.95rem;
-    font-weight: bold;
-    color: #475569;
+	font-size: 0.95rem;
+	font-weight: bold;
+	color: #475569;
 }
 
 .question-counter {
-    font-size: 0.95rem;
-    font-weight: bold;
-    color: #64748b;
+	font-size: 0.95rem;
+	font-weight: bold;
+	color: #64748b;
 }
 
 /* 問題文エリア */
 .question-box {
-    min-height: 120px;
-    background-color: #f8fafc;
-    border: 2px solid #e2e8f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    margin-bottom: 20px;
-    border-radius: var(--quiz-radius);
+	min-height: 120px;
+	background-color: #f8fafc;
+	border: 2px solid #e2e8f0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	margin-bottom: 20px;
+	border-radius: var(--quiz-radius);
 }
 
 .question-text {
-    font-size: 1.15rem;
-    font-weight: bold;
-    color: #1e293b;
-    text-align: center;
-    line-height: 1.5;
+	font-size: 1.15rem;
+	font-weight: bold;
+	color: #1e293b;
+	text-align: center;
+	line-height: 1.5;
 	white-space: pre-wrap;
 }
 
 /* 4択ボタンの配置 */
 .choices-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
 }
 
 .choice-btn {
-    width: 100%;
-    min-height: var(--choice-min-height);
-    padding: 12px 16px;
-    border: 2px solid #cbd5e1;
-    background-color: #ffffff;
-    border-radius: var(--quiz-radius);
-    display: flex;
-    align-items: center;
-    font-size: 1rem;
-    font-weight: bold;
-    color: #334155;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 0.15s, border-color 0.15s;
+	width: 100%;
+	min-height: var(--choice-min-height);
+	padding: 12px 16px;
+	border: 2px solid #cbd5e1;
+	background-color: #ffffff;
+	border-radius: var(--quiz-radius);
+	display: flex;
+	align-items: center;
+	font-size: 1rem;
+	font-weight: bold;
+	color: #334155;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 0.15s, border-color 0.15s;
 }
 
 .choice-btn:nth-child(1) {
-    background-color: var(--color-pink);
-    border-color: #f472b6;
+	background-color: var(--color-pink);
+	border-color: #f472b6;
 }
 
 .choice-btn:nth-child(2) {
-    background-color: var(--color-yellow);
-    border-color: #facc15;
+	background-color: var(--color-yellow);
+	border-color: #facc15;
 }
 
 .choice-btn:nth-child(3) {
-    background-color: var(--color-green);
-    border-color: #4ade80;
+	background-color: var(--color-green);
+	border-color: #4ade80;
 }
 
 .choice-btn:nth-child(4) {
-    background-color: var(--color-blue);
-    border-color: #38bdf8;
+	background-color: var(--color-blue);
+	border-color: #38bdf8;
 }
 
 .choice-btn:hover {
-    background-color: #f8fafc;
-    border-color: #94a3b8;
+	background-color: #f8fafc;
+	border-color: #94a3b8;
 }
 
 /* ==========================================
    ふわっと浮かび上がるアニメーション定義
    ========================================== */
 @keyframes popUp {
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 /* ==========================================
    正誤判定・解説表示エリア
    ========================================== */
 .feedback-container {
-    display: none; /* 普段は非表示 */
-    width: 100%;
-    margin-top: 20px;
-    padding: 20px;
-    background-color: #fef2f2; 
-    border: 2px solid #ef4444;
-    border-radius: var(--quiz-radius);
+	display: none;
+	/* 普段は非表示 */
+	width: 100%;
+	margin-top: 20px;
+	padding: 20px;
+	background-color: #fef2f2;
+	border: 2px solid #ef4444;
+	border-radius: var(--quiz-radius);
 
 }
 
 
 .feedback-container.show {
-    display: block;
-    animation: popUp 0.3s ease-out forwards; /* 解説表示時にふわっと浮き出る */
+	display: block;
+	animation: popUp 0.3s ease-out forwards;
+	/* 解説表示時にふわっと浮き出る */
 }
 
 .feedback-header {
-    margin-bottom: 10px;
+	margin-bottom: 10px;
 }
 
 .feedback-badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 9999px;
-    border: 1.5px solid transparent;
-    font-size: 0.9rem;
-    font-weight: bold;
-    line-height: 1.4;
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 9999px;
+	border: 1.5px solid transparent;
+	font-size: 0.9rem;
+	font-weight: bold;
+	line-height: 1.4;
 }
 
 .feedback-text {
-    font-size: 0.95rem;
-    color: #1e293b;
-    line-height: 1.6;
+	font-size: 0.95rem;
+	color: #1e293b;
+	line-height: 1.6;
 }
 
 /* ★ 不正解時解説表示のデザイン（青色系） */
 .feedback-container.incorrect {
-    background-color: #eff6ff; /* 薄いブルーの背景 */
-    border-color: #3b82f6;     /* 青色の枠線 */
+	background-color: #eff6ff;
+	/* 薄いブルーの背景 */
+	border-color: #3b82f6;
+	/* 青色の枠線 */
 }
 
 .feedback-badge.incorrect {
-    background-color: #dbeafe; /* 薄いブルーのバッジ背景 */
-    color: #1d4ed8;            /* 濃い青色の文字 */
-    border-color: #3b82f6;     /* 青色のバッジ枠線 */
+	background-color: #dbeafe;
+	/* 薄いブルーのバッジ背景 */
+	color: #1d4ed8;
+	/* 濃い青色の文字 */
+	border-color: #3b82f6;
+	/* 青色のバッジ枠線 */
 }
 
 .incorrect-answer-text {
-    color: #1d4ed8;
-    font-weight: bold;
-    font-size: 0.95rem;
-    margin-bottom: 8px;
+	color: #1d4ed8;
+	font-weight: bold;
+	font-size: 0.95rem;
+	margin-bottom: 8px;
 }
 
 
 /* ★ 正解時解説表示のデザイン（赤系） */
 .feedback-container.correct {
-    border-color: #ef4444;
-    background-color: #fef2f2;
+	border-color: #ef4444;
+	background-color: #fef2f2;
 }
 
 .feedback-badge.correct {
-    color: #b91c1c;
-    background-color: #fee2e2;
-    border-color: #ef4444;
+	color: #b91c1c;
+	background-color: #fee2e2;
+	border-color: #ef4444;
 }
 
 
@@ -221,112 +229,118 @@ body {
    最下部（猫・操作ボタン・解説表示）
    ========================================== */
 .quiz-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid #e2e8f0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 24px;
+	padding-top: 16px;
+	border-top: 1px solid #e2e8f0;
 }
 
 .score-num {
-    color: #0284c7;
-    font-size: 1rem;
+	color: #0284c7;
+	font-size: 1rem;
 }
 
 .next-btn {
 	margin-left: 10px;
-    background-color: #0284c7;
-    color: #ffffff;
-    font-size: 1rem;
-    font-weight: bold;
-    padding: 12px 24px;
-    border: none;
-    border-radius: var(--quiz-radius);
-    cursor: pointer;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: background-color 0.2s, transform 0.1s;
-    white-space: nowrap; /* ボタン内の文字が縦書きにならないようにする */
-    flex-shrink:0;     /* ボタンの最低横幅を確保する */
+	background-color: #0284c7;
+	color: #ffffff;
+	font-size: 1rem;
+	font-weight: bold;
+	padding: 12px 24px;
+	border: none;
+	border-radius: var(--quiz-radius);
+	cursor: pointer;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	transition: background-color 0.2s, transform 0.1s;
+	white-space: nowrap;
+	/* ボタン内の文字が縦書きにならないようにする */
+	flex-shrink: 0;
+	/* ボタンの最低横幅を確保する */
 }
 
 .next-btn:hover {
-    background-color: #0369a1;
-    transform: translateY(-2px);
+	background-color: #0369a1;
+	transform: translateY(-2px);
 }
 
 /* ==========================================
    レスポンシブ対応（スマホ幅：600px以下）
    ========================================== */
 @media (max-width: 600px) {
-    .choices-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .quiz-footer {
-        flex-direction: column-reverse;
-        gap: 14px;
-        align-items: stretch;
-    }
-    
-    .next-btn {
-        width: 100%;
-    }
+	.choices-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.quiz-footer {
+		flex-direction: column-reverse;
+		gap: 14px;
+		align-items: stretch;
+	}
+
+	.next-btn {
+		width: 100%;
+	}
 }
 
 .cat-area {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-left: 50px;   
-    margin-right: auto; 
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-left: 50px;
+	margin-right: auto;
 }
 
 .cat-icon {
-    height: 75px;
-    max-height: 85px;
-    width: auto;
-    object-fit: contain;
+	height: 75px;
+	max-height: 85px;
+	width: auto;
+	object-fit: contain;
 	vertical-align: middle;
 }
 
 /* 明るい茶色のねこちゃん「考え中」吹き出し */
 .cat-speech {
-    position: relative;
-    font-size: 0.9rem;
-    font-weight: bold;
-    color: #78350f;              /* 落ち着いた温かみのある濃いブラウン文字 */
-    background-color: #fef3c7;   /* やわらかい明るいブラウン（クリーム系）背景 */
-    padding: 10px 18px;
-    border-radius: 30px;         /* まんまる可愛い形 */
-    border: 2px solid #d97706;   /* 明るい茶色の枠線 */
-    box-shadow: 0 3px 6px rgba(217, 119, 6, 0.15);
+	position: relative;
+	font-size: 0.9rem;
+	font-weight: bold;
+	color: #78350f;
+	/* 落ち着いた温かみのある濃いブラウン文字 */
+	background-color: #fef3c7;
+	/* やわらかい明るいブラウン（クリーム系）背景 */
+	padding: 10px 18px;
+	border-radius: 30px;
+	/* まんまる可愛い形 */
+	border: 2px solid #d97706;
+	/* 明るい茶色の枠線 */
+	box-shadow: 0 3px 6px rgba(217, 119, 6, 0.15);
 }
 
 /* 考え中の小さい丸（大） */
 .cat-speech::before {
-    content: "";
-    position: absolute;
-    left: -12px;
-    bottom: 8px;
-    width: 10px;
-    height: 10px;
-    background-color: #fef3c7;
-    border: 2px solid #d97706;
-    border-radius: 50%;
+	content: "";
+	position: absolute;
+	left: -12px;
+	bottom: 8px;
+	width: 10px;
+	height: 10px;
+	background-color: #fef3c7;
+	border: 2px solid #d97706;
+	border-radius: 50%;
 }
 
 /* 考え中の小さい丸（小） */
 .cat-speech::after {
-    content: "";
-    position: absolute;
-    left: -20px;
-    bottom: 3px;
-    width: 6px;
-    height: 6px;
-    background-color: #fef3c7;
-    border: 2px solid #d97706;
-    border-radius: 50%;
+	content: "";
+	position: absolute;
+	left: -20px;
+	bottom: 3px;
+	width: 6px;
+	height: 6px;
+	background-color: #fef3c7;
+	border: 2px solid #d97706;
+	border-radius: 50%;
 }
 
 
@@ -354,12 +368,12 @@ body {
 
 /* ヒント使用済みボタン */
 .quiz-footer button[name="action"][value="hint"].next-btn:disabled {
-background-color: #e2e8f0;
-color: #64748b;
-border-color: #cbd5e1;
-cursor: not-allowed;
-box-shadow: none;
-transform: none;
+	background-color: #e2e8f0;
+	color: #64748b;
+	border-color: #cbd5e1;
+	cursor: not-allowed;
+	box-shadow: none;
+	transform: none;
 }
 
 @media (max-width: 600px) {

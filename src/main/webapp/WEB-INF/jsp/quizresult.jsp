@@ -102,7 +102,7 @@ a.next-btn {
 
 		<p class="result-thanks" style="font-size: 1.3rem; color: #1e3a9a">
 			<c:if test="${not empty loginUser}">
-		<c:out value="${loginUser.name}" />さん、
+				<c:out value="${loginUser.name}" />さん、
 		</c:if>
 			お疲れさまでした！
 		</p>
@@ -125,7 +125,8 @@ a.next-btn {
 							src="${pageContext.request.contextPath}/images/cat_perfect.png"
 							alt="おめでとうにゃ！"
 							style="width: 180px; height: auto; border-radius: 12px;">
-							<audio id="result-se" src="${pageContext.request.contextPath}/audio/lvup.mp3" autoplay></audio>
+						<audio id="result-se"
+							src="${pageContext.request.contextPath}/audio/lvup.mp3" autoplay></audio>
 					</div>
 				</c:when>
 
@@ -136,7 +137,8 @@ a.next-btn {
 						<img src="${pageContext.request.contextPath}/images/cat_good.png"
 							alt="おしい！あと少しにゃ！"
 							style="width: 180px; height: auto; border-radius: 12px;">
-							<audio id="result-se" src="${pageContext.request.contextPath}/audio/shine.mp3" autoplay></audio>
+						<audio id="result-se"
+							src="${pageContext.request.contextPath}/audio/shine.mp3" autoplay></audio>
 					</div>
 				</c:when>
 
@@ -146,7 +148,8 @@ a.next-btn {
 						<img src="${pageContext.request.contextPath}/images/cat_fight.png"
 							alt="復習してにゃ！"
 							style="width: 180px; height: auto; border-radius: 12px;">
-							<audio id="result-se" src="${pageContext.request.contextPath}/audio/shock.mp3" autoplay></audio>
+						<audio id="result-se"
+							src="${pageContext.request.contextPath}/audio/shock.mp3" autoplay></audio>
 					</div>
 				</c:otherwise>
 			</c:choose>
@@ -156,9 +159,8 @@ a.next-btn {
 		<ul class="result-list">
 			<c:forEach var="quiz" items="${quizModel.quizList }"
 				varStatus="status">
-				<li class="result-item"><span>第${status.count}問:<c:out value="${quiz.question}" /></span>
-
-					<c:choose>
+				<li class="result-item"><span>第${status.count}問:<c:out
+							value="${quiz.question}" /></span> <c:choose>
 						<c:when test="${quizModel.correctList[status.index]}">
 							<span class="badge-correct">〇 正解</span>
 						</c:when>

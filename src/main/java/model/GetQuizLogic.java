@@ -6,11 +6,11 @@ import dao.QuizDAO;
 
 public class GetQuizLogic {
 
-    public List<Quiz> execute(String genre) {
+	public List<Quiz> execute(String genre) {
 
-        QuizDAO dao = new QuizDAO();
-        List<Quiz> quizList = dao.findByGenre(genre);
+		QuizDAO dao = new QuizDAO();
+		List<Quiz> quizList = dao.findByGenre(genre);
 
-        return quizList;
-    }
+		return quizList;
+	}
 }
